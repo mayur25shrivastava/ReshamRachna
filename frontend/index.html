@@ -11,6 +11,8 @@
 <script>
 // Apply theme instantly before page renders — prevents white flash
 (function(){ const h=document.documentElement; h.classList.remove('dark','light'); const t=localStorage.getItem('rr-theme'); h.classList.add(t==='dark'?'dark':'light'); })();
+// Disable browser scroll restoration so we can control scroll position on return from product page
+if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
 </script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/nav.css">
@@ -1576,10 +1578,23 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch(_) { updateNavAvatar(null); }
 
   // Handle return from product page — auto-open cart or auth
+  // Scroll to top if we came back to open cart/checkout
+  if (sessionStorage.getItem('open_cart') === '1' || sessionStorage.getItem('open_checkout') === '1') {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
   setTimeout(() => {
     if (sessionStorage.getItem('open_cart') === '1') {
       sessionStorage.removeItem('open_cart');
-      document.getElementById('cart-btn')?.click();
+      const openWhenReady = () => document.getElementById('cart-btn')?.click();
+      if (window.__shopReady) {
+        openWhenReady();
+      } else {
+        const poll = setInterval(() => {
+          if (window.__shopReady) { clearInterval(poll); openWhenReady(); }
+        }, 100);
+        setTimeout(() => clearInterval(poll), 8000);
+      }
     }
     if (sessionStorage.getItem('open_checkout') === '1') {
       sessionStorage.removeItem('open_checkout');

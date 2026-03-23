@@ -86,7 +86,7 @@ function selectPayMethod(method) {
   const rzpEl = document.getElementById('razorpay-info');
   const codEl = document.getElementById('cod-info');
   if (rzpEl) rzpEl.style.display = method === 'razorpay' ? 'block' : 'none';
-  if (codEl) codEl.style.display = 'none'; // COD HIDDEN: was method === 'cod' ? 'block' : 'none'
+  if (codEl) codEl.style.display = method === 'cod'      ? 'block' : 'none';
 }
 
 function buildReviewPage() {
@@ -112,7 +112,7 @@ function buildReviewPage() {
     `${s.fullName}<br>${s.line1}<br>${s.city}, ${s.state} – ${s.pin}<br>${s.phone}`;
 
   const pmEl = document.getElementById('review-pay-method');
-  if (pmEl) pmEl.textContent = '💳 Online Payment (Razorpay)'; // COD HIDDEN: was _payMethod === 'cod' ? '💵 Cash on Delivery' : ...
+  if (pmEl) pmEl.textContent = _payMethod === 'cod' ? '💵 Cash on Delivery' : '💳 Online Payment (Razorpay)';
 }
 
 async function placeOrder() {
@@ -132,7 +132,6 @@ async function placeOrder() {
     thumbnailUrl: _productsMap[ci.id]?.thumbnailUrl || '',
   }));
 
-  /* COD HIDDEN (client request) — uncomment to re-enable
   if (_payMethod === 'cod') {
     try {
       const data = await API.placeCODOrder({
@@ -149,7 +148,6 @@ async function placeOrder() {
     btn.disabled = false;
     return;
   }
-  */ // END COD HIDDEN
 
   // Razorpay
   try {

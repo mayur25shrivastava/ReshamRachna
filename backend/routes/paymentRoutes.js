@@ -39,18 +39,18 @@ router.post('/create-order', optionalAuth, async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'Cart is empty' });
     }
 
-    // Validate products and calculate total
+    // Validate products — skip stale/deleted items, collect them to notify frontend
     let subtotal = 0;
     const validatedItems = [];
+    const removedItems   = [];
 
     for (const item of items) {
-      const product = await Product.findById(item.productId);
+      let product = null;
+      try { product = await Product.findById(item.productId); } catch (_) {}
 
       if (!product || !product.isActive) {
-        return res.status(400).json({
-          success: false,
-          message: `One or more items in your cart are no longer available. Please remove them and try again.`,
-        });
+        removedItems.push(item.productId);
+        continue;
       }
 
       if (product.stock < item.qty) {
@@ -67,6 +67,20 @@ router.post('/create-order', optionalAuth, async (req, res, next) => {
         price:     product.price,
         qty:       item.qty,
         size:      item.size || null,
+      });
+    }
+
+    if (!validatedItems.length) {
+      return res.status(400).json({
+        success: false, staleCart: true, removedItems,
+        message: 'All items in your cart are no longer available. Your cart has been cleared.',
+      });
+    }
+
+    if (removedItems.length) {
+      return res.status(400).json({
+        success: false, staleCart: true, removedItems,
+        message: `${removedItems.length} unavailable item(s) were removed from your cart. Please review and place your order again.`,
       });
     }
 
@@ -218,15 +232,16 @@ router.post('/cod', optionalAuth, async (req, res, next) => {
     }
 
     let subtotal = 0;
-    const orderItems = [];
+    const orderItems   = [];
+    const removedItems = [];
 
     for (const item of items) {
-      const product = await Product.findById(item.productId);
+      let product = null;
+      try { product = await Product.findById(item.productId); } catch (_) {}
+
       if (!product || !product.isActive) {
-        return res.status(400).json({
-          success: false,
-          message: `One or more items in your cart are no longer available. Please remove them and try again.`,
-        });
+        removedItems.push(item.productId);
+        continue;
       }
 
       if (product.stock < item.qty) {
@@ -251,6 +266,20 @@ router.post('/cod', optionalAuth, async (req, res, next) => {
       await product.save();
     }
 
+    if (!orderItems.length) {
+      return res.status(400).json({
+        success: false, staleCart: true, removedItems,
+        message: 'All items in your cart are no longer available. Your cart has been cleared.',
+      });
+    }
+
+    if (removedItems.length) {
+      return res.status(400).json({
+        success: false, staleCart: true, removedItems,
+        message: `${removedItems.length} unavailable item(s) were removed from your cart. Please review and place your order again.`,
+      });
+    }
+
     const tax         = Math.round(subtotal * TAX_RATE);
     const shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
     const total       = subtotal + tax + shippingFee;
@@ -260,7 +289,13 @@ router.post('/cod', optionalAuth, async (req, res, next) => {
       guestEmail: !req.user ? (shipping?.email || null) : null,
       items:      orderItems,
       shipping,
-      payment: { method: 'cod', status: 'pending' },
+      payment: {
+        method:        'razorpay',
+        status:        'paid',
+        transactionId: razorpay_payment_id,
+        razorpayOrderId:   razorpay_order_id,
+        razorpaySignature: razorpay_signature,
+      },
       subtotal,
       tax,
       shippingFee,
@@ -268,10 +303,10 @@ router.post('/cod', optionalAuth, async (req, res, next) => {
     });
 
     // Send order confirmation email
-    const emailToCod = req.user?.email || shipping?.email;
-    const emailNameCod = req.user?.name || shipping?.fullName || 'Customer';
-    if (emailToCod) {
-      sendOrderConfirmationEmail(emailToCod, emailNameCod, order.orderId, order.total)
+    const emailTo = req.user?.email || shipping?.email;
+    const emailName = req.user?.name || shipping?.fullName || 'Customer';
+    if (emailTo) {
+      sendOrderConfirmationEmail(emailTo, emailName, order.orderId, order.total)
         .catch(err => console.error('Email error:', err));
     }
 
@@ -285,8 +320,14 @@ router.post('/cod', optionalAuth, async (req, res, next) => {
     });
 
   } catch (err) {
+    console.error('Razorpay verify error:', err);
     next(err);
   }
 });
+
+/* ════════════════════════════════════════════════════════════════════════
+   POST /api/payment/cod
+   Cash on Delivery — no Razorpay needed, save order directly
+   ════════════════════════════════════════════════════════════════════════ */
 
 module.exports = router;

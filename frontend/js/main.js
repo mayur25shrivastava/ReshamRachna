@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCursor();
   initAuth();
   initCart();
-  initShop();
+  initShop().then(() => { window.__shopReady = true; });
   initCheckout();
 
   // Expose invoice download globally (called from checkout success button)

@@ -153,7 +153,18 @@ async function placeOrder() {
   try {
     const cartItems = cart.items.map(ci => ({ productId: ci.id, qty: ci.qty, size: ci.size || null }));
     const rzpData = await API.createRazorpayOrder(cartItems);
-    if (!rzpData.success) { showToast(rzpData.message || 'Payment init failed', '❌'); btn.disabled = false; return; }
+    if (!rzpData.success) {
+      const msg = rzpData.message || 'Payment init failed';
+      const isStaleCart = msg.toLowerCase().includes('no longer available');
+      showToast(msg + (isStaleCart ? ' Your cart has been cleared.' : ''), '❌');
+      if (isStaleCart) {
+        cart.clear?.();
+        localStorage.removeItem('luxe_cart');
+        closeCheckout();
+      }
+      btn.disabled = false;
+      return;
+    }
 
     if (!window.Razorpay) { showToast('Payment gateway not loaded. Please refresh and try again.', '❌'); btn.disabled = false; return; }
 

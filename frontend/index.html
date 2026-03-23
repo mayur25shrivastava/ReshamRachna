@@ -715,7 +715,11 @@
         <div style="font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Payment Method</div>
         <div class="pay-methods">
           <div class="pay-method active" data-method="razorpay"><div class="pay-method__icon">💳</div><div class="pay-method__name">Online Pay</div></div>
-          <div class="pay-method"        data-method="cod">      <div class="pay-method__icon">💵</div><div class="pay-method__name">Cash on Delivery</div></div>
+          <div class="pay-method pay-method--disabled" data-method="cod" style="opacity:0.45;cursor:not-allowed;pointer-events:none;position:relative;">
+            <div class="pay-method__icon">💵</div>
+            <div class="pay-method__name">Cash on Delivery</div>
+            <span style="position:absolute;top:5px;right:7px;font-size:9px;letter-spacing:.06em;text-transform:uppercase;background:rgba(180,60,60,.18);color:#e07070;padding:2px 7px;border-radius:20px;font-weight:600;">Not Available</span>
+          </div>
         </div>
         <div class="pay-info-box" id="razorpay-info">
           <div class="pay-info-box__title">💳 Pay via Razorpay</div>
@@ -1591,6 +1595,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sessionStorage.getItem('open_cart') === '1') {
       sessionStorage.removeItem('open_cart');
       document.getElementById('cart-btn')?.click();
+    }
+    if (sessionStorage.getItem('open_checkout') === '1') {
+      sessionStorage.removeItem('open_checkout');
+      // Open cart drawer first (loads productsMap), then fire checkout
+      document.getElementById('cart-btn')?.click();
+      setTimeout(() => {
+        document.getElementById('checkout-btn')?.click();
+      }, 400);
     }
     if (sessionStorage.getItem('open_auth') === '1') {
       sessionStorage.removeItem('open_auth');

@@ -154,14 +154,15 @@ async function placeOrder() {
     const cartItems = cart.items.map(ci => ({ productId: ci.id, qty: ci.qty, size: ci.size || null }));
     const rzpData = await API.createRazorpayOrder(cartItems);
     if (!rzpData.success) {
-      const msg = rzpData.message || 'Payment init failed';
-      const isStaleCart = msg.toLowerCase().includes('no longer available');
-      showToast(msg + (isStaleCart ? ' Your cart has been cleared.' : ''), '❌');
-      if (isStaleCart) {
-        cart.clear?.();
-        localStorage.removeItem('luxe_cart');
-        closeCheckout();
+      if (rzpData.staleCart && rzpData.removedItems?.length) {
+        // Surgically remove only the stale IDs — cart.remove() saves to localStorage automatically
+        rzpData.removedItems.forEach(staleId => cart.remove(staleId));
+        showToast(rzpData.message, '🛒');
+        btn.disabled = false;
+        goToStep(1); // send back to delivery step so user sees updated cart
+        return;
       }
+      showToast(rzpData.message || 'Payment init failed', '❌');
       btn.disabled = false;
       return;
     }

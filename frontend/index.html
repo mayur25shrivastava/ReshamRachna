@@ -237,7 +237,7 @@
        Uncomment when you have real product photos to display here.
   <div class="hero__right">
     <div class="hero-showcase">
-      <div class="hero-card" id="hero-card-main">
+      <div class="hero-card" id="hero-card-main" style="cursor:pointer" onclick="heroCardClick()">
         <div class="hero-card__img" id="hero-card-img">
           <img id="hero-prod-img" src="" alt="" onerror="this.style.display='none'">
           <div class="hero-card__fallback" id="hero-fallback">🥻</div>
@@ -510,7 +510,7 @@
     <div class="foot-cols">
       <div class="foot-col">
         <h4>Collections</h4>
-        <ul class="foot-links">
+        <ul class="foot-links" id="footer-collections">
           <li><a href="#" onclick="goCat('sakhi')">Sakhi</a></li>
           <li><a href="#" onclick="goCat('priya')">Priya</a></li>
           <li><a href="#" onclick="goCat('sundari')">Sundari</a></li>
@@ -537,7 +537,7 @@
     <div class="foot-pay">
       <span class="pay-pill">Razorpay</span>
       <span class="pay-pill">UPI</span>
-      <span class="pay-pill">COD</span>
+      <!-- <span class="pay-pill">COD</span> -->
       <span class="pay-pill">Cards</span>
     </div>
   </div>
@@ -636,22 +636,7 @@
     <button class="btn-gold" style="width:100%;padding:14px" id="btn-forgot"><span>Send Reset Link →</span></button>
     <button class="forgot-link" style="margin-top:14px;display:block;text-align:center" onclick="hideForgotForm()">← Back to Sign In</button>
   </div>
-    <!-- Email Verification form -->
-  <div class="auth-form" id="form-verify">
-    <div style="text-align:center;margin-bottom:18px">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:10px"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      <p style="font-size:13px;color:var(--text2);line-height:1.7">We've sent a 6-digit code to your email.<br>Enter it below to verify your account.</p>
-    </div>
-    <div class="form-group" style="margin-bottom:22px">
-      <label>Verification Code</label>
-      <input id="vc-code" type="text" placeholder="Enter 6-digit code" maxlength="6" style="letter-spacing:.3em;font-size:18px;text-align:center">
-    </div>
-    <button class="btn-gold" style="width:100%;padding:14px" id="btn-verify"><span>Verify Email →</span></button>
-    <div style="margin-top:12px;text-align:center">
-      <button class="forgot-link" id="btn-resend">Didn't receive it? Resend code</button>
-    </div>
-  </div>
-  <div class="auth-form" id="form-register">
+      <div class="auth-form" id="form-register">
     <div class="form-group" style="margin-bottom:14px"><label>Full Name</label><input id="r-name" type="text" placeholder="Your Name"></div>
     <div class="form-group" style="margin-bottom:14px"><label>Email</label><input id="r-email" type="email" placeholder="you@example.com"></div>
     <div class="form-group" style="margin-bottom:22px"><label>Password</label><input id="r-pass" type="password" placeholder="Min 6 characters"></div>
@@ -715,7 +700,7 @@
         <div style="font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Payment Method</div>
         <div class="pay-methods">
           <div class="pay-method active" data-method="razorpay"><div class="pay-method__icon">💳</div><div class="pay-method__name">Online Pay</div></div>
-          <div class="pay-method"        data-method="cod">      <div class="pay-method__icon">💵</div><div class="pay-method__name">Cash on Delivery</div></div>
+          <!-- COD HIDDEN (client request) <div class="pay-method" data-method="cod"><div class="pay-method__icon">💵</div><div class="pay-method__name">Cash on Delivery</div></div> -->
         </div>
         <div class="pay-info-box" id="razorpay-info">
           <div class="pay-info-box__title">💳 Pay via Razorpay</div>
@@ -727,7 +712,7 @@
           </div>
           <p style="font-size:12px;color:var(--muted);line-height:1.7">Secure encrypted payment. Card details never stored on our servers.</p>
         </div>
-        <div class="pay-info-box" id="cod-info" style="display:none">
+        <!-- COD INFO BOX HIDDEN <div class="pay-info-box" id="cod-info" style="display:none">
           <div class="pay-info-box__title">💵 Cash on Delivery</div>
           <p style="font-size:12px;color:var(--muted);line-height:1.8">Pay cash when your order arrives. ₹49 convenience fee for orders under ₹1,000.</p>
         </div>
@@ -745,7 +730,7 @@
             <div class="review-line" style="font-size:12px;color:var(--muted)"><span>GST (5%)</span><span id="review-tax"></span></div>
             <div class="review-line" style="font-size:12px;color:var(--muted)"><span>Shipping</span><span id="review-ship"></span></div>
           </div>
-          <div class="review-total"><span>Total</span><span id="review-total"></span></div>
+          <div class="review-total"><span>Total</span><span id="review-total"></span></div> -->
         </div>
         <div style="background:var(--surface2);border:1px solid rgba(212,168,83,.07);padding:14px;margin-bottom:12px">
           <div style="font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Delivering To</div>
@@ -929,6 +914,12 @@ function showHeroCardFallback(idx) {
   if (colEl)   colEl.textContent  = col.label;
   if (nameEl)  nameEl.textContent = col.subtitle;
   if (priceEl) priceEl.textContent = '';
+}
+
+function heroCardClick() {
+  const p = _heroProducts[_heroIdx % Math.max(_heroProducts.length, 1)];
+  if (p) window.location.href = '/product/' + p._id;
+  else document.getElementById('shop-section')?.scrollIntoView({ behavior: 'smooth' });
 }
 
 function rotateHeroCard() {

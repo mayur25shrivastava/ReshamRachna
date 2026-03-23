@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>About Us — ReshamRachna</title>
+<script>
+(function(){ const h=document.documentElement; h.classList.remove('dark','light'); const t=localStorage.getItem('rr-theme'); h.classList.add(t==='dark'?'dark':'light'); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/nav.css">
+<link rel="stylesheet" href="../css/shop.css">
+<style>
+.page-hero{text-align:center;padding:110px 20px 56px;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(212,168,83,.08) 0%,transparent 60%),var(--bg);z-index:0}
+html.dark .story-img { background: #0e0c18; border-color: rgba(212,168,83,.1); }
+html.dark .about-quote-text { color: var(--text); }
+.page-hero-inner{position:relative;z-index:1}
+.page-eyebrow{font-size:9.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;justify-content:center;align-items:center;gap:12px}
+.page-eyebrow::before,.page-eyebrow::after{content:'✦';font-size:8px}
+.page-title{font-family:var(--fd);font-size:clamp(34px,6vw,68px);font-weight:700;line-height:1.1;margin-bottom:18px}
+.page-title em{font-style:italic;color:var(--gold2);font-weight:400}
+.page-sub{font-size:15px;color:var(--text2);max-width:500px;margin:0 auto;line-height:1.8}
+.divider{width:56px;height:2px;background:linear-gradient(to right,var(--gold),var(--gold2));margin:32px auto}
+
+.page-content{max-width:1100px;margin:0 auto;padding:0 20px 80px}
+
+/* Story */
+.story-grid{display:grid;grid-template-columns:1fr;gap:36px;margin-bottom:56px;align-items:center}
+.story-img{background:#f5f0e8;border:1px solid rgba(184,134,42,.15);height:280px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:background .3s, border-color .3s;padding:36px 32px}
+.story-text h2{font-family:var(--fd);font-size:clamp(26px,4vw,40px);font-weight:700;margin-bottom:18px}
+.story-text h2 em{font-style:italic;color:var(--gold2);font-weight:400}
+.story-text p{font-size:14.5px;line-height:1.9;color:var(--text2);margin-bottom:16px;transition:color .3s}
+
+/* Stats */
+.stats-banner{background:var(--surface);border:1px solid rgba(212,168,83,.1);padding:32px 20px;margin:0 0 52px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;text-align:center;transition:background .3s,border-color .3s}
+.stat-item-num{font-family:var(--fd);font-size:38px;color:var(--gold);line-height:1;margin-bottom:5px}
+.stat-item-lbl{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+/* Values */
+.values-section{padding:52px 0;border-top:1px solid rgba(212,168,83,.08)}
+.values-title{font-family:var(--fd);font-size:clamp(24px,4vw,38px);font-weight:700;margin-bottom:32px;text-align:center}
+.values-title em{font-style:italic;color:var(--gold2);font-weight:400}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.value-card{background:var(--surface);border:1px solid rgba(212,168,83,.08);padding:26px;transition:border-color .3s,transform .3s,background .3s}
+.value-card:hover{border-color:rgba(212,168,83,.25);transform:translateY(-3px)}
+.value-icon{font-size:30px;margin-bottom:12px;color:var(--gold);width:26px;height:26px}
+.value-icon svg{width:26px;height:26px}
+.value-title{font-family:var(--fd);font-size:19px;font-weight:700;margin-bottom:7px}
+.value-text{font-size:13.5px;line-height:1.7;color:var(--text2)}
+
+/* CTA */
+.about-cta{text-align:center;padding:52px 20px;background:var(--surface);border:1px solid rgba(212,168,83,.1);margin-top:52px;transition:background .3s}
+.about-cta h3{font-family:var(--fd);font-size:clamp(22px,4vw,36px);font-weight:700;margin-bottom:11px}
+.about-cta h3 em{font-style:italic;color:var(--gold2);font-weight:400}
+.about-cta p{font-size:14px;color:var(--text2);margin-bottom:26px;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.8}
+
+@media(min-width:600px){
+  .values-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-banner{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:900px){
+  .story-grid{grid-template-columns:1fr 1fr;gap:68px}
+  .story-img{height:auto;aspect-ratio:4/5}
+  .values-grid{grid-template-columns:repeat(4,1fr)}
+  .page-content{padding:0 60px 80px}
+}
+</style>
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="nav__row1">
+    <a href="/" class="nav__logo">
+      <span class="nav__logo-main">ReshamRachna</span>
+      <span class="nav__logo-sub">Ethnic Wear</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="/" >Home</a></li>
+      <li><a href="/#shop-section">Shop</a></li>
+      <li><a href="/about" class="active">About</a></li>
+      <li><a href="/contact" >Contact</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button class="nav__theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <div class="nav__sep"></div>
+      <a href="/" class="nav__signin-btn" style="text-decoration:none">← Back to Shop</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-eyebrow">About Us</div>
+    <h1 class="page-title">The Heart Behind<br><em>ReshamRachna</em></h1>
+    <p class="page-sub">A homegrown label rooted in craftsmanship, detail, and thoughtful design.</p>
+    <div class="divider"></div>
+  </div>
+</div>
+
+<div class="page-content">
+
+  <!-- Story -->
+  <div class="story-grid">
+    <div class="story-img">
+      <div class="about-quote-bg-grid"></div>
+      <div class="about-quote-corner about-quote-corner--tl"></div>
+      <div class="about-quote-corner about-quote-corner--tr"></div>
+      <div class="about-quote-corner about-quote-corner--bl"></div>
+      <div class="about-quote-corner about-quote-corner--br"></div>
+      <div class="about-quote-inner">
+        <div class="about-big-q">"</div>
+        <p class="about-quote-text">Every thread tells a story of India's heritage — woven with patience, worn with pride.</p>
+        <div class="about-quote-line"></div>
+        <div class="about-quote-author">The ReshamRachna Studio</div>
+      </div>
+    </div>
+    <div class="story-text">
+      <div class="eyebrow">About ReshamRachna</div>
+      <h2>Rooted in <em>Craftsmanship</em></h2>
+      <p>ReshamRachna is a homegrown label rooted in craftsmanship, detail, and thoughtful design. We create pieces that bring together traditional embroidery techniques and contemporary aesthetics, resulting in clothing that feels both timeless and relevant.</p>
+      <p>Every garment is carefully crafted in collaboration with local artisans and skilled tailors. Unlike mass-produced fashion, our process focuses on precision, limited production, and preserving the essence of handmade work.</p>
+      <p>We design for women who value understated elegance and authenticity — those who choose quality over quantity and appreciate the story behind what they wear.</p>
+      <p>Our name says it all — <em>Resham</em> (silk) and <em>Rachna</em> (creation). We create with silk. We create with soul.</p>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-banner">
+    <div><div class="stat-item-num">500+</div><div class="stat-item-lbl">Happy Customers</div></div>
+    <div><div class="stat-item-num">7</div><div class="stat-item-lbl">Collections</div></div>
+    <div><div class="stat-item-num">100%</div><div class="stat-item-lbl">Handcrafted</div></div>
+    <div><div class="stat-item-num">Limited</div><div class="stat-item-lbl">Production</div></div>
+  </div>
+
+  <!-- Values -->
+  <div class="values-section">
+    <h2 class="values-title">What We Stand <em>For</em></h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <div class="value-title">Handmade Always</div>
+        <div class="value-text">Every piece is handcrafted with precision — never mass-produced. We preserve the essence of handmade work in every garment.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="value-title">Thoughtful Design</div>
+        <div class="value-text">We bring together traditional embroidery techniques and contemporary aesthetics for clothing that feels timeless and relevant.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="value-title">Local Artisans</div>
+        <div class="value-text">Every garment is made in collaboration with local artisans and skilled tailors who are fairly compensated for their craft.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="value-title">Quality Over Quantity</div>
+        <div class="value-text">Limited production. Careful quality checks. We design for women who choose quality over quantity and value what they wear.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="about-cta">
+    <h3>Wear Something <em>Meaningful</em></h3>
+    <p>Explore our collections and find a piece that speaks to who you are.</p>
+    <a href="/" class="btn-gold" style="display:inline-block;text-decoration:none"><span>Shop All Collections →</span></a>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer style="background:var(--surface);padding:26px 20px;border-top:1px solid rgba(212,168,83,.08);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;transition:background .3s">
+  <a href="https://www.instagram.com/reshamrachna" target="_blank" rel="noopener" style="color:var(--muted);transition:color .3s" title="Instagram">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+  </a>
+  <div style="font-size:11px;color:var(--muted)">© 2026 ReshamRachna. Made with ❤️ in India.</div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav')?.classList.toggle('scrolled', window.scrollY > 60);
+});
+// Theme toggle
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.classList.contains('dark');
+  html.classList.remove('dark', 'light');
+  if (isDark) {
+    html.classList.add('light');
+    localStorage.setItem('rr-theme', 'light');
+  } else {
+    html.classList.add('dark');
+    localStorage.setItem('rr-theme', 'dark');
+  }
+}
+</script>
+<script type="module">
+import { initCursor } from '../js/cursor.js';
+initCursor();
+</script>
+</body>
+</html>

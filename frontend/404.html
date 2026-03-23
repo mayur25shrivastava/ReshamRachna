@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Page Not Found — ReshamRachna</title>
+<script>
+(function(){ const h=document.documentElement; h.classList.remove('dark','light'); const t=localStorage.getItem('rr-theme'); h.classList.add(t==='dark'?'dark':'light'); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/nav.css">
+<style>
+.notfound{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;background:var(--bg)}
+.notfound-num{font-family:var(--fd);font-size:clamp(80px,18vw,160px);font-weight:700;line-height:1;background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:.18;margin-bottom:-20px;user-select:none}
+.notfound-title{font-family:var(--fd);font-size:clamp(24px,4vw,40px);font-weight:700;color:var(--text);margin-bottom:12px}
+.notfound-title em{font-style:italic;color:var(--gold2);font-weight:400}
+.notfound-sub{font-size:15px;color:var(--muted);max-width:420px;margin:0 auto 32px;line-height:1.8}
+.notfound-divider{width:48px;height:2px;background:linear-gradient(to right,var(--gold),var(--gold2));margin:0 auto 32px}
+.notfound-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn-gold{display:inline-block;padding:13px 30px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;font-size:10px;letter-spacing:.24em;text-transform:uppercase;border:none;font-weight:500;font-family:var(--fb);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .3s}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,168,83,.35)}
+.btn-outline{display:inline-block;padding:13px 30px;background:transparent;color:var(--text2);font-size:10px;letter-spacing:.24em;text-transform:uppercase;border:1px solid rgba(212,168,83,.25);font-family:var(--fb);cursor:pointer;text-decoration:none;transition:all .3s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+</style>
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <a href="/" class="nav__logo">
+    <span class="nav__logo-main">ReshamRachna</span>
+    <span class="nav__logo-sub">Ethnic Wear</span>
+  </a>
+  <ul class="nav__links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/contact">Contact</a></li>
+  </ul>
+  <div class="nav__actions">
+    <button class="nav__theme-btn" onclick="toggleTheme()" title="Toggle theme">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="notfound">
+  <div class="notfound-num">404</div>
+  <h1 class="notfound-title">Page <em>Not Found</em></h1>
+  <div class="notfound-divider"></div>
+  <p class="notfound-sub">The page you're looking for doesn't exist or may have been moved. Let's get you back to our collections.</p>
+  <div class="notfound-actions">
+    <a href="/" class="btn-gold">Back to Shop</a>
+    <a href="/contact" class="btn-outline">Contact Us</a>
+  </div>
+</div>
+
+<script>
+window.addEventListener('scroll', () => { document.getElementById('mainNav')?.classList.toggle('scrolled', window.scrollY > 60); });
+function toggleTheme() {
+  const h = document.documentElement;
+  const isDark = h.classList.contains('dark');
+  h.classList.remove('dark', 'light');
+  h.classList.add(isDark ? 'light' : 'dark');
+  localStorage.setItem('rr-theme', isDark ? 'light' : 'dark');
+}
+</script>
+</body>
+</html>

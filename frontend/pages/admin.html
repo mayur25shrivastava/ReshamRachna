@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Resham Rachna</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080706;--surface:#111009;--s2:#1a1812;--s3:#242018;
+  --gold:#c9a96e;--gl:#e8cc9a;--gd:rgba(201,169,110,0.13);
+  --text:#ddd8cf;--muted:#7a7570;--err:#e05c5c;--green:#4caf88;
+  --fd:'Cormorant Garamond',serif;--fb:'DM Sans',sans-serif;
+}
+/* Light mode */
+html.light{
+  --bg:#FAF8F4;--surface:#FFFFFF;--s2:#F5F1EA;--s3:#EBE5D9;
+  --gold:#B8862A;--gl:#9E7020;--gd:rgba(184,134,42,0.15);
+  --text:#1A1510;--muted:#8A7A60;--err:#C0392B;--green:#2E7D4F;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);font-weight:300;min-height:100vh;transition:background .3s,color .3s}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--gd)}
+input,select,textarea,button{font-family:var(--fb)}
+
+/* ─── STARTUP SCREEN ─── */
+#startup{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.startup-logo{font-family:var(--fd);font-size:28px;letter-spacing:.45em;color:var(--gold)}
+.startup-sub{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.startup-spinner{width:32px;height:32px;border:2px solid var(--gd);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+.startup-msg{font-size:12px;color:var(--muted);letter-spacing:.1em}
+#startup-error{display:none;max-width:440px;background:rgba(224,92,92,.08);border:1px solid rgba(224,92,92,.2);padding:20px 24px;text-align:center;line-height:1.8}
+#startup-error h3{font-size:14px;font-weight:500;color:var(--err);margin-bottom:10px}
+#startup-error p{font-size:12.5px;color:var(--muted)}
+#startup-error code{background:rgba(255,255,255,.08);padding:2px 8px;font-size:11.5px;color:var(--text)}
+#startup-error .retry-btn{margin-top:16px;padding:10px 28px;background:var(--gold);color:var(--bg);border:none;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:var(--fb)}
+
+/* ─── LOGIN ─── */
+#loginWrap{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+#loginWrap.visible{display:flex}
+.login-box{background:var(--surface);border:1px solid var(--gd);padding:48px 40px;width:min(400px,100%)}
+.login-logo{font-family:var(--fd);font-size:24px;letter-spacing:.45em;color:var(--gold);text-align:center;margin-bottom:4px}
+.login-sub{font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:8px}
+.server-badge{font-size:11px;text-align:center;padding:8px 12px;margin-bottom:24px;border:1px solid var(--gd);background:rgba(201,169,110,.04);color:var(--muted)}
+.server-badge.ok{background:rgba(76,175,136,.07);border-color:rgba(76,175,136,.25);color:var(--green)}
+.server-badge.fail{background:rgba(224,92,92,.07);border-color:rgba(224,92,92,.2);color:var(--err)}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fg label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.fg input{background:var(--s2);border:1px solid rgba(201,169,110,.12);padding:12px 14px;color:var(--text);font-size:13.5px;outline:none;transition:border-color .3s;width:100%}
+.fg input:focus{border-color:var(--gold)}
+.login-msg{font-size:12px;padding:10px;margin-bottom:12px;text-align:center;display:none}
+.login-msg.show{display:block}
+.login-msg.ok{color:var(--green);background:rgba(76,175,136,.08);border:1px solid rgba(76,175,136,.2)}
+.login-msg.fail{color:var(--err);background:rgba(224,92,92,.08);border:1px solid rgba(224,92,92,.2)}
+
+/* ─── BUTTONS ─── */
+.btn{padding:12px 28px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:all .3s;border:none;font-weight:500}
+.btn-gold{background:var(--gold);color:var(--bg)}.btn-gold:hover{background:var(--gl)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--gd)}.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-red{background:rgba(107,32,32,.6);color:#f4a0a0;border:1px solid rgba(224,92,92,.2)}.btn-red:hover{background:rgba(139,42,42,.7)}
+.btn-sm{padding:6px 14px;font-size:9px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.w100{width:100%}
+
+/* ─── ADMIN SHELL ─── */
+#adminShell{display:none}
+#adminShell.visible{display:block}
+.topbar{background:var(--surface);border-bottom:1px solid var(--gd);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;gap:16px;flex-wrap:wrap}
+.topbar-logo{font-family:var(--fd);font-size:19px;letter-spacing:.38em;color:var(--gold);white-space:nowrap}
+.topbar-nav{display:flex;gap:6px;flex-wrap:wrap}
+.tab-btn{padding:7px 18px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1px solid rgba(201,169,110,.12);color:var(--muted);cursor:pointer;transition:all .3s}
+.tab-btn:hover,.tab-btn.on{background:var(--gd);border-color:var(--gold);color:var(--gold)}
+.tab-btn.danger{color:var(--err);border-color:rgba(224,92,92,.2)}
+.tab-btn.danger:hover{background:rgba(224,92,92,.08);border-color:var(--err)}
+.emoji-pick{font-size:22px;cursor:pointer;padding:5px;border:1px solid var(--gd);transition:border-color .2s,background .2s;display:inline-flex;align-items:center;justify-content:center}
+.emoji-pick:hover{border-color:var(--gold);background:var(--gd)}
+
+/* Message cards */
+.msg-card{background:var(--s2);border:1px solid var(--gd);margin-bottom:10px;overflow:hidden;transition:border-color .3s}
+.msg-card.unread{border-left:3px solid var(--gold)}
+.msg-card.read{opacity:.85}
+.msg-card.replied{border-left:3px solid var(--green)}
+.msg-head{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px 10px;gap:12px;flex-wrap:wrap}
+.msg-sender{font-size:14px;font-weight:500;margin-bottom:2px}
+.msg-email{font-size:11px;color:var(--gold);margin-bottom:3px}
+.msg-subject{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.msg-meta{text-align:right;flex-shrink:0}
+.msg-date{font-size:10px;color:var(--muted);margin-bottom:6px}
+.msg-status{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;padding:2px 8px;border-radius:10px}
+.msg-status.unread{background:rgba(212,168,83,.15);color:var(--gold)}
+.msg-status.read{background:rgba(255,255,255,.06);color:var(--muted)}
+.msg-status.replied{background:rgba(82,196,138,.12);color:var(--green)}
+.msg-body{padding:0 16px 14px;font-size:13px;color:var(--text2);line-height:1.7}
+.msg-reply-box{background:rgba(6,5,10,.4);border-top:1px solid var(--gd);padding:10px 16px;display:flex;gap:8px;align-items:flex-end}
+.msg-reply-box textarea{flex:1;background:var(--s3);border:1px solid var(--gd);padding:8px 11px;color:var(--text);font-family:var(--fb);font-size:12px;outline:none;resize:none;min-height:60px;transition:border-color .3s}
+.msg-reply-box textarea:focus{border-color:var(--gold)}
+.msg-actions{display:flex;gap:6px;padding:0 16px 12px;flex-wrap:wrap}
+.admin-body{padding:28px 32px}
+
+/* ─── STATS ─── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.stat-card{background:var(--surface);border:1px solid var(--gd);padding:22px;text-align:center}
+.stat-n{font-family:var(--fd);font-size:34px;font-weight:300;color:var(--gold);line-height:1;margin-bottom:5px}
+.stat-l{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+/* ─── SECTIONS ─── */
+.section{display:none}.section.on{display:block}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.sec-title{font-family:var(--fd);font-size:26px;font-weight:300}
+.sec-title em{font-style:italic;color:var(--gl)}
+
+/* ─── FORM CARD ─── */
+.fcard{background:var(--surface);border:1px solid var(--gd);padding:28px;margin-bottom:20px}
+.fcard-title{font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.fcard-title::before{content:'';width:22px;height:1px;background:var(--gold)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-grid.c3{grid-template-columns:1fr 1fr 1fr}
+.form-grid.full{grid-template-columns:1fr}
+.fgg{display:flex;flex-direction:column;gap:5px}
+.fgg label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.fgg input,.fgg select,.fgg textarea{background:var(--s2);border:1px solid rgba(201,169,110,.12);padding:10px 13px;color:var(--text);font-size:13px;outline:none;transition:border-color .3s;width:100%;-webkit-appearance:none}
+.fgg input:focus,.fgg select:focus,.fgg textarea:focus{border-color:var(--gold)}
+.fgg textarea{resize:vertical;min-height:85px}
+
+/* ─── IMAGE UPLOAD ─── */
+.upload-zone{border:2px dashed rgba(201,169,110,.18);padding:28px;text-align:center;cursor:pointer;transition:border-color .3s;position:relative}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--gold)}
+.upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-icon{font-size:32px;margin-bottom:8px}
+.upload-text{font-size:13px;color:var(--muted);margin-bottom:3px}
+.upload-hint{font-size:10.5px;color:var(--muted);opacity:.6}
+.img-previews{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.img-prev{position:relative;width:96px;height:116px;background:var(--s2);border:1px solid var(--gd);overflow:hidden;flex-shrink:0}
+.img-prev img{width:100%;height:100%;object-fit:cover}
+.img-prev .cover-tag{position:absolute;top:4px;left:4px;background:var(--gold);color:var(--bg);font-size:8px;padding:2px 6px;letter-spacing:.1em;text-transform:uppercase}
+.img-prev .del-btn{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.75);border:none;color:#fff;width:20px;height:20px;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:2px}
+
+/* ─── PRODUCT TABLE ─── */
+.filters-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.search-inp{flex:1;min-width:180px;background:var(--s2);border:1px solid rgba(201,169,110,.12);padding:9px 13px;color:var(--text);font-size:13px;outline:none;transition:border-color .3s}
+.search-inp:focus{border-color:var(--gold)}
+.filter-sel{padding:9px 13px;background:var(--s2);border:1px solid rgba(201,169,110,.12);color:var(--text);font-size:10.5px;letter-spacing:.12em;outline:none;cursor:pointer;-webkit-appearance:none;text-transform:uppercase}
+.prod-table{width:100%;border-collapse:collapse;background:var(--surface)}
+.prod-table th{padding:11px 14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);text-align:left;border-bottom:1px solid var(--gd);font-weight:500}
+.prod-table td{padding:13px 14px;font-size:12.5px;border-bottom:1px solid rgba(201,169,110,.05);vertical-align:middle}
+.prod-table tr:hover td{background:rgba(201,169,110,.025)}
+.prod-img{width:50px;height:62px;object-fit:cover;border:1px solid var(--gd);display:block}
+.prod-name-cell .name{font-family:var(--fd);font-size:15px;font-weight:300;margin-bottom:2px}
+.prod-name-cell .brand{font-size:9.5px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.prod-name-cell .fabric{font-size:10px;color:var(--muted);margin-top:2px}
+.pill{display:inline-block;padding:2px 8px;font-size:8px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;border-radius:1px}
+.pill-new{background:#2d5a45;color:#7fd4a8}
+.pill-sale{background:var(--gold);color:var(--bg)}
+.pill-hot{background:#6b2020;color:#f4a0a0}
+.pill-bestseller{background:#1a3a6b;color:#a0b4f4}
+.pill-active{background:rgba(76,175,136,.15);color:var(--green)}
+.pill-inactive{background:rgba(224,92,92,.1);color:var(--err)}
+.act-row{display:flex;gap:6px}
+.no-data{text-align:center;padding:60px;color:var(--muted)}
+.no-data .icon{font-size:44px;margin-bottom:12px}
+
+/* ─── ORDER TABLE ─── */
+.ord-table{width:100%;border-collapse:collapse;background:var(--surface)}
+.ord-table th{padding:11px 14px;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);text-align:left;border-bottom:1px solid var(--gd);font-weight:500}
+.ord-table td{padding:12px 14px;font-size:12px;border-bottom:1px solid rgba(201,169,110,.05);vertical-align:middle}
+.ord-table tr:hover td{background:rgba(201,169,110,.025)}
+.status-sel{background:var(--s2);border:1px solid rgba(201,169,110,.12);color:var(--text);padding:5px 8px;font-size:11px;outline:none;cursor:pointer}
+
+/* ─── EDIT MODAL ─── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:500;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--surface);border:1px solid var(--gd);width:min(760px,95vw);max-height:90vh;overflow-y:auto;padding:32px;position:relative}
+.modal-title{font-family:var(--fd);font-size:23px;font-weight:300;margin-bottom:24px}
+.modal-title em{font-style:italic;color:var(--gl)}
+.modal-close{position:absolute;top:14px;right:14px;background:var(--s2);border:1px solid var(--gd);color:var(--muted);width:32px;height:32px;font-size:15px;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{color:var(--gold);border-color:var(--gold)}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--surface);border:1px solid var(--gd);padding:12px 24px;font-size:12.5px;color:var(--text);z-index:900;transition:transform .4s,opacity .4s;opacity:0;pointer-events:none;display:flex;align-items:center;gap:9px;backdrop-filter:blur(12px);white-space:nowrap}
+.toast.in{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ─── SPINNER ─── */
+.spinner{width:26px;height:26px;border:2px solid var(--gd);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:50px auto;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  /* Layout */
+  .topbar{padding:10px 14px;flex-wrap:wrap;gap:8px}
+  .topbar-title{font-size:13px}
+  .tabs{display:flex;overflow-x:auto;gap:4px;padding:10px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-bottom:1px solid var(--gd)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab-btn{padding:6px 13px;font-size:8.5px;white-space:nowrap;flex-shrink:0}
+  .admin-body{padding:14px}
+
+  /* Stats grid — 2 cols on mobile */
+  .stats-row{grid-template-columns:repeat(2,1fr)!important;gap:8px}
+  .stat-card{padding:14px 12px}
+  .stat-n{font-size:22px}
+
+  /* Forms — single column */
+  .form-grid,.form-grid.c3{grid-template-columns:1fr}
+  .form-grid.two-col{grid-template-columns:1fr}
+  .fcard{padding:16px}
+  .fcard-title{font-size:11px}
+
+  /* Tables — hide less important columns, make scrollable */
+  .prod-table{font-size:12px}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .prod-table td,.prod-table th{padding:9px 10px}
+  .prod-table td:nth-child(3),.prod-table th:nth-child(3),
+  .prod-table td:nth-child(5),.prod-table th:nth-child(5),
+  .prod-table td:nth-child(6),.prod-table th:nth-child(6){display:none}
+
+  /* Sections */
+  .sec-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .sec-title{font-size:22px}
+  .filters-row{flex-direction:column;gap:8px}
+  .filters-row .filter-sel,.filters-row .search-inp{width:100%}
+
+  /* Modal boxes */
+  .modal-box{width:calc(100vw - 24px)!important;max-width:none!important;padding:20px 16px!important;max-height:94vh;overflow-y:auto}
+  .modal-title{font-size:18px}
+
+  /* Category modal */
+  #catModal .modal-box{width:calc(100vw - 24px)!important}
+
+  /* Act row buttons */
+  .act-row{flex-wrap:wrap;gap:5px}
+  .btn-sm{padding:5px 10px;font-size:9px}
+
+  /* Login box */
+  .login-box{padding:28px 20px;width:calc(100vw - 32px)!important}
+
+  /* Message cards */
+  .msg-head{flex-direction:column;gap:6px}
+  .msg-meta{text-align:left}
+
+  /* Recent orders table */
+  #recentOrders table{font-size:11px}
+
+  /* Image previews */
+  .img-previews{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:480px){
+  .stats-row{grid-template-columns:1fr 1fr!important}
+  .tab-btn{padding:5px 10px;font-size:8px}
+  .prod-table td:nth-child(4),.prod-table th:nth-child(4){display:none}
+  .img-previews{grid-template-columns:repeat(2,1fr)}
+}
+.ship-tog-btn{
+  flex:1;padding:9px 14px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;border:1px solid var(--gd);background:none;font-family:var(--fd);
+  color:var(--muted);transition:all .2s;
+}
+.ship-tog-btn.active{background:var(--gold);color:#FAF8F4;border-color:var(--gold);}
+</style>
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+</head>
+<body>
+
+<!-- ══════════════════ STARTUP SCREEN ══════════════════ -->
+<div id="startup">
+  <div class="startup-logo">RESHAM RACHNA</div>
+  <div class="startup-sub">Admin Panel</div>
+  <div class="startup-spinner" id="startupSpinner"></div>
+  <div class="startup-msg" id="startupMsg">Connecting to server…</div>
+  <div id="startup-error">
+    <h3>❌ Cannot Connect to Server</h3>
+    <p>
+      The backend server is not running.<br><br>
+      Open a terminal and run:<br><br>
+      <code>cd luxe-shop/backend</code><br>
+      <code>npm install</code><br>
+      <code>npm run dev</code><br><br>
+      Then open: <strong style="color:var(--gold)">http://localhost:3000/admin</strong>
+    </p>
+    <button class="retry-btn" onclick="startupInit()">Retry Connection</button>
+  </div>
+</div>
+
+<!-- ══════════════════ LOGIN ══════════════════ -->
+<div id="loginWrap">
+  <div class="login-box">
+    <div class="login-logo">RESHAM RACHNA</div>
+    <div class="login-sub">Admin Panel</div>
+    <div class="server-badge" id="serverBadge">⏳ Checking server…</div>
+    <div class="login-msg" id="loginMsg"></div>
+    <div class="fg"><label>Email</label><input id="adEmail" type="email" placeholder="admin@reshamrachna.com"></div>
+    <div class="fg" style="margin-bottom:20px"><label>Password</label><input id="adPass" type="password" placeholder="••••••••"></div>
+    <button class="btn btn-gold w100" id="loginBtn" onclick="doLogin()">Sign In →</button>
+  </div>
+</div>
+
+<!-- ══════════════════ ADMIN SHELL ══════════════════ -->
+<div id="adminShell">
+  <div class="topbar">
+    <div class="topbar-logo">✦ RESHAM RACHNA</div>
+    <div class="topbar-nav">
+      <button class="tab-btn on" data-tab="dashboard" onclick="showTab(this,'dashboard')">Dashboard</button>
+      <button class="tab-btn"    data-tab="products"   onclick="showTab(this,'products')">Products</button>
+      <button class="tab-btn"    data-tab="add"        onclick="showTab(this,'add')">+ Add Product</button>
+      <button class="tab-btn"    data-tab="categories" onclick="showTab(this,'categories');loadCategories()">Categories</button>
+      <button class="tab-btn"    data-tab="orders"     onclick="showTab(this,'orders')">Orders</button>
+      <button class="tab-btn"    data-tab="messages"   onclick="showTab(this,'messages');loadMessages()" id="tab-messages">Messages <span id="msg-unread-badge" style="display:none;background:var(--err);color:#fff;font-size:8px;padding:1px 6px;margin-left:4px;border-radius:10px">0</span></button>
+      <button class="tab-btn"    data-tab="reviews"    onclick="showTab(this,'reviews');loadReviews()">Reviews</button>
+      <button class="tab-btn"    data-tab="subscribers" onclick="showTab(this,'subscribers');loadSubscribers()">Subscribers</button>
+      <!-- Theme toggle -->
+      <button id="admin-theme-toggle"
+        onclick="toggleAdminTheme()"
+        style="padding:6px 14px;background:var(--gd);border:1px solid var(--gold);color:var(--gold);font-size:13px;cursor:pointer;white-space:nowrap;font-family:var(--fb);letter-spacing:.06em;transition:all .3s"
+        title="Toggle light/dark mode">🌙 Theme</button>
+      <button class="tab-btn danger" onclick="doLogout()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="admin-body">
+
+    <!-- ════ DASHBOARD ════ -->
+    <div class="section on" id="sec-dashboard">
+      <div class="stats-row" style="grid-template-columns:repeat(6,1fr)">
+        <div class="stat-card"><div class="stat-n" id="st-products">—</div><div class="stat-l">Products</div></div>
+        <div class="stat-card"><div class="stat-n" id="st-orders">—</div><div class="stat-l">Orders</div></div>
+        <div class="stat-card"><div class="stat-n" id="st-users">—</div><div class="stat-l">Customers</div></div>
+        <div class="stat-card"><div class="stat-n" id="st-revenue">—</div><div class="stat-l">Revenue</div></div>
+        <div class="stat-card" style="cursor:pointer" onclick="showTab(document.querySelector('[data-tab=messages]'),'messages');loadMessages()">
+          <div class="stat-n" id="st-messages">—</div><div class="stat-l">Messages</div>
+        </div>
+        <div class="stat-card" style="cursor:pointer" onclick="showTab(document.querySelector('[data-tab=reviews]'),'reviews');loadReviews()">
+          <div class="stat-n" id="st-reviews">—</div><div class="stat-l">Reviews</div>
+        </div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-title">Recent Orders</div>
+        <div id="recentOrders"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <!-- ════ PRODUCTS ════ -->
+    <div class="section" id="sec-products">
+      <div class="sec-head">
+        <h2 class="sec-title">All <em>Products</em></h2>
+        <button class="btn btn-gold btn-sm" onclick="showTab(document.querySelector('[data-tab=add]'),'add')">+ Add New</button>
+      </div>
+      <div class="filters-row">
+        <input class="search-inp" id="prodSearch" placeholder="Search name, brand, fabric…" oninput="filterProds()">
+        <select class="filter-sel" id="catFilter" onchange="filterProds()">
+          <option value="">All Categories</option><option value="sakhi">Sakhi</option><option value="priya">Priya</option><option value="sundari">Sundari</option><option value="fanna">Fanna</option><option value="masakali">Masakali</option><option value="geet">Geet</option><option value="geet2">Geet 2.0</option>
+          
+          
+          
+          
+          
+        </select>
+        <select class="filter-sel" id="statusFilter" onchange="filterProds()">
+          <option value="">All Status</option>
+          <option value="active">Active</option>
+          <option value="inactive">Hidden</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="prod-table">
+          <thead><tr><th>Image</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="prodTbody"></tbody>
+        </table>
+        <div id="prodEmpty" class="no-data" style="display:none"><div class="icon">📦</div><p>No products found</p></div>
+      </div>
+    </div>
+
+    <!-- ════ ADD PRODUCT ════ -->
+    <div class="section" id="sec-add">
+      <div class="sec-head">
+        <h2 class="sec-title">Add <em>New Product</em></h2>
+        <button class="btn btn-outline btn-sm" onclick="resetAddForm()">Clear Form</button>
+      </div>
+
+      <!-- Images -->
+      <div class="fcard">
+        <div class="fcard-title">Product Images (up to 5 · First = Cover Photo)</div>
+        <div class="upload-zone" id="addUploadZone">
+          <input type="file" id="addImgFiles" accept="image/*" multiple onchange="previewImgs(this,'addPreviews',true)">
+          <div class="upload-icon">🖼️</div>
+          <div class="upload-text">Click to upload or drag & drop</div>
+          <div class="upload-hint">JPEG, PNG, WebP · Max 15MB each</div>
+        </div>
+        <div class="img-previews" id="addPreviews"></div>
+      </div>
+
+      <!-- Basic Info -->
+      <div class="fcard">
+        <div class="fcard-title">Basic Information</div>
+        <div class="form-grid">
+          <div class="fgg"><label>Product Name *</label><input id="p-name" placeholder="e.g. Banarasi Silk Saree"></div>
+          <div class="fgg"><label>Brand</label><input id="p-brand" value="Resham Rachna" placeholder="Resham Rachna"></div>
+        </div>
+        <div class="form-grid c3">
+          <div class="fgg"><label>Category *</label>
+            <select id="p-cat">
+              <option value="">Select…</option><option value="sakhi">Sakhi</option><option value="priya">Priya</option><option value="sundari">Sundari</option><option value="fanna">Fanna</option><option value="masakali">Masakali</option><option value="geet">Geet</option><option value="geet2">Geet 2.0</option>
+              
+              
+              
+              
+              
+            </select>
+          </div>
+          <div class="fgg"><label>Badge</label>
+            <select id="p-badge">
+              <option value="">None</option><option value="new">New</option>
+              <option value="sale">Sale</option><option value="hot">Hot</option>
+              <option value="bestseller">Bestseller</option>
+            </select>
+          </div>
+          <div class="fgg"><label>SKU / Code</label><input id="p-sku" placeholder="RR-SAR-001"></div>
+        </div>
+        <div class="form-grid full">
+          <div class="fgg"><label>Description *</label><textarea id="p-desc" placeholder="Describe fabric, occasion, styling, care…"></textarea></div>
+        </div>
+      </div>
+
+      <!-- Clothing Details -->
+      <div class="fcard">
+        <div class="fcard-title">Clothing Details</div>
+        <div class="form-grid">
+          <div class="fgg"><label>Fabric / Material</label><input id="p-fabric" placeholder="Pure Banarasi Silk"></div>
+          <div class="fgg"><label>Color</label><input id="p-color" placeholder="Red & Gold"></div>
+        </div>
+        <div class="form-grid">
+          <div class="fgg"><label>Work / Embroidery</label><input id="p-work" placeholder="Zari, Resham Embroidery"></div>
+          <div class="fgg"><label>Occasion</label><input id="p-occasion" placeholder="Wedding, Festival, Casual"></div>
+        </div>
+        <div class="form-grid full">
+          <div class="fgg"><label>Sizes (comma separated)</label><input id="p-sizes" placeholder="Free Size  or  S, M, L, XL  or  36, 38, 40, 42"></div>
+        </div>
+      </div>
+
+      <!-- Pricing -->
+      <div class="fcard">
+        <div class="fcard-title">Pricing & Inventory</div>
+        <div class="form-grid c3">
+          <div class="fgg"><label>Selling Price (₹) *</label><input id="p-price" type="number" min="0" placeholder="4999"></div>
+          <div class="fgg"><label>Original MRP (₹)</label><input id="p-oldprice" type="number" min="0" placeholder="7999 (optional — shows discount %"></div>
+          <div class="fgg"><label>Stock Qty</label><input id="p-stock" type="number" min="0" value="10"></div>
+        </div>
+        <div class="form-grid">
+          <div class="fgg">
+            <label>Shipping</label>
+            <div style="display:flex;gap:0;margin-top:4px">
+              <button type="button" class="ship-tog-btn active" id="p-ship-free" onclick="toggleShip('add','free')">Free Shipping</button>
+              <button type="button" class="ship-tog-btn" id="p-ship-paid" onclick="toggleShip('add','paid')">Paid</button>
+            </div>
+            <input type="hidden" id="p-free-shipping" value="true">
+          </div>
+          <div class="fgg" id="p-ship-fee-wrap" style="display:none">
+            <label>Shipping Fee (₹)</label>
+            <input id="p-shipping-fee" type="number" min="0" placeholder="49">
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button class="btn btn-outline" onclick="resetAddForm()">Clear</button>
+        <button class="btn btn-gold" id="addSubmitBtn" onclick="submitProduct()">Save Product →</button>
+      </div>
+    </div>
+
+    <!-- ════ CATEGORIES ════ -->
+    <div class="section" id="sec-categories">
+      <div class="sec-head">
+        <h2 class="sec-title">Manage <em>Collections</em></h2>
+        <button class="btn btn-gold btn-sm" onclick="openAddCategoryModal()">+ New Collection</button>
+      </div>
+
+      <!-- Info box -->
+      <div style="background:rgba(212,168,83,.06);border:1px solid rgba(212,168,83,.12);padding:16px 20px;margin-bottom:22px;font-size:13px;color:var(--muted);line-height:1.7">
+        💡 Collections appear on the website automatically once you add products to them.
+        Add a new collection here, then go to <strong style="color:var(--text)">Add Product</strong> and select it as the category.
+      </div>
+
+      <!-- Category table -->
+      <div style="overflow-x:auto">
+        <table class="prod-table" id="catTable">
+          <thead>
+            <tr>
+              <th>Emoji</th>
+              <th>Collection Name</th>
+              <th>ID (used in products)</th>
+              <th>Subtitle</th>
+              <th>Products</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="catTbody"></tbody>
+        </table>
+        <div id="catEmpty" class="no-data" style="display:none">
+          <div class="icon">📂</div>
+          <p>No collections yet. Add your first one!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ CONTACT MESSAGES ════ -->
+    <div class="section" id="sec-messages">
+      <div class="sec-head">
+        <h2 class="sec-title">Contact <em>Messages</em></h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select class="filter-sel" id="msgStatusFilter" onchange="loadMessages()" style="font-size:10px;padding:7px 12px">
+            <option value="">All Messages</option>
+            <option value="unread">Unread</option>
+            <option value="read">Read</option>
+            <option value="replied">Replied</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="loadMessages()">↻ Refresh</button>
+        </div>
+      </div>
+
+      <div id="msg-list">
+        <div class="spinner"></div>
+      </div>
+      <div id="msgEmpty" class="no-data" style="display:none">
+        <div class="icon">💬</div>
+        <p>No messages yet</p>
+      </div>
+    </div>
+
+    <!-- ════ ORDERS ════ -->
+    <div class="section" id="sec-orders">
+      <div class="sec-head">
+        <h2 class="sec-title">All <em>Orders</em></h2>
+        <select class="filter-sel" id="ordStatusFilter" onchange="loadOrders()">
+          <option value="">All Statuses</option>
+          <option value="placed">Placed</option><option value="confirmed">Confirmed</option>
+          <option value="processing">Processing</option><option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option><option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="ord-table">
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Date</th><th>Invoice</th></tr></thead>
+          <tbody id="ordTbody"></tbody>
+        </table>
+        <div id="ordEmpty" class="no-data" style="display:none"><div class="icon">📋</div><p>No orders found</p></div>
+      </div>
+    </div>
+
+    <!-- ════ REVIEWS ════ -->
+    <div class="section" id="sec-reviews">
+      <div class="sec-head">
+        <h2 class="sec-title">Customer <em>Reviews</em></h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span id="review-count-badge" style="font-size:11px;color:var(--muted)"></span>
+          <button class="btn btn-outline btn-sm" onclick="loadReviews()">↻ Refresh</button>
+        </div>
+      </div>
+
+      <!-- Add Review Form -->
+      <div style="background:var(--s2);border:1px solid var(--gd);padding:20px;margin-bottom:20px">
+        <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Add Review Manually</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+          <div>
+            <label style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px">Customer Name</label>
+            <input id="ar-name" type="text" placeholder="e.g. Priya Sharma" style="width:100%;background:var(--bg);border:1px solid var(--gd);padding:10px 12px;color:var(--text);font-size:13px;outline:none">
+          </div>
+          <div>
+            <label style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px">Product</label>
+            <select id="ar-product" style="width:100%;background:var(--bg);border:1px solid var(--gd);padding:10px 12px;color:var(--text);font-size:13px;outline:none">
+              <option value="">Select product…</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-bottom:12px">
+          <div>
+            <label style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px">Rating</label>
+            <select id="ar-rating" style="width:100%;background:var(--bg);border:1px solid var(--gd);padding:10px 12px;color:var(--text);font-size:13px;outline:none">
+              <option value="5">★★★★★ (5)</option>
+              <option value="4">★★★★☆ (4)</option>
+              <option value="3">★★★☆☆ (3)</option>
+              <option value="2">★★☆☆☆ (2)</option>
+              <option value="1">★☆☆☆☆ (1)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px">Review</label>
+            <input id="ar-comment" type="text" placeholder="Write the review…" style="width:100%;background:var(--bg);border:1px solid var(--gd);padding:10px 12px;color:var(--text);font-size:13px;outline:none">
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="addAdminReview()">Add Review</button>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table class="prod-table" id="reviewTable">
+          <thead>
+            <tr>
+              <th>Rating</th>
+              <th>Customer</th>
+              <th>Review</th>
+              <th>Product</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="reviewTbody"></tbody>
+        </table>
+        <div id="reviewEmpty" class="no-data" style="display:none">
+          <div class="icon">💬</div>
+          <p>No reviews yet</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ SUBSCRIBERS ════ -->
+    <div class="section" id="sec-subscribers">
+      <div class="sec-head">
+        <h2 class="sec-title">Newsletter <em>Subscribers</em></h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span id="sub-count-badge" style="font-size:11px;color:var(--muted)"></span>
+          <button class="btn btn-outline btn-sm" onclick="loadSubscribers()">↻ Refresh</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="prod-table" id="subTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Email Address</th>
+              <th>Subscribed On</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="subTbody"></tbody>
+        </table>
+        <div id="subEmpty" class="no-data" style="display:none">
+          <div class="icon">📧</div>
+          <p>No subscribers yet</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- admin-body -->
+</div><!-- adminShell -->
+
+<!-- ══════════════════ EDIT MODAL ══════════════════ -->
+<div class="modal-bg" id="editModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeEdit()">✕</button>
+    <div class="modal-title">Edit <em>Product</em></div>
+
+    <!-- Replace images -->
+    <div class="fcard" style="margin-bottom:18px">
+      <div class="fcard-title">Replace Images (leave empty to keep current)</div>
+      <div class="upload-zone">
+        <input type="file" id="editImgFiles" accept="image/*" multiple onchange="previewImgs(this,'editPreviews',false)">
+        <div class="upload-icon">🖼️</div>
+        <div class="upload-text">Upload new images to replace</div>
+      </div>
+      <div class="img-previews" id="editPreviews"></div>
+    </div>
+
+    <div class="form-grid">
+      <div class="fgg"><label>Product Name</label><input id="e-name"></div>
+      <div class="fgg"><label>Brand</label><input id="e-brand"></div>
+    </div>
+    <div class="form-grid c3">
+      <div class="fgg"><label>Category</label>
+        <select id="e-cat"><option value="sakhi">Sakhi</option><option value="priya">Priya</option><option value="sundari">Sundari</option><option value="fanna">Fanna</option><option value="masakali">Masakali</option><option value="geet">Geet</option><option value="geet2">Geet 2.0</option></select>
+      </div>
+      <div class="fgg"><label>Badge</label>
+        <select id="e-badge">
+          <option value="">None</option><option value="new">New</option>
+          <option value="sale">Sale</option><option value="hot">Hot</option>
+          <option value="bestseller">Bestseller</option>
+        </select>
+      </div>
+      <div class="fgg"><label>SKU</label><input id="e-sku"></div>
+    </div>
+    <div class="form-grid full" style="margin-bottom:12px">
+      <div class="fgg"><label>Description</label><textarea id="e-desc"></textarea></div>
+    </div>
+    <div class="form-grid">
+      <div class="fgg"><label>Fabric</label><input id="e-fabric"></div>
+      <div class="fgg"><label>Color</label><input id="e-color"></div>
+    </div>
+    <div class="form-grid">
+      <div class="fgg"><label>Work / Embroidery</label><input id="e-work"></div>
+      <div class="fgg"><label>Occasion</label><input id="e-occasion"></div>
+    </div>
+    <div class="form-grid full" style="margin-bottom:12px">
+      <div class="fgg"><label>Sizes (comma separated)</label><input id="e-sizes"></div>
+    </div>
+    <div class="form-grid c3">
+      <div class="fgg"><label>Selling Price (₹)</label><input id="e-price" type="number" min="0"></div>
+      <div class="fgg"><label>Original MRP (₹)</label><input id="e-oldprice" type="number" min="0"></div>
+      <div class="fgg"><label>Stock</label><input id="e-stock" type="number" min="0"></div>
+    </div>
+    <div class="form-grid">
+      <div class="fgg">
+        <label>Shipping</label>
+        <div style="display:flex;gap:0;margin-top:4px">
+          <button type="button" class="ship-tog-btn active" id="e-ship-free" onclick="toggleShip('edit','free')">Free Shipping</button>
+          <button type="button" class="ship-tog-btn" id="e-ship-paid" onclick="toggleShip('edit','paid')">Paid</button>
+        </div>
+        <input type="hidden" id="e-free-shipping" value="true">
+      </div>
+      <div class="fgg" id="e-ship-fee-wrap" style="display:none">
+        <label>Shipping Fee (₹)</label>
+        <input id="e-shipping-fee" type="number" min="0" placeholder="49">
+      </div>
+    </div>
+    <div class="form-grid" style="margin-bottom:0">
+      <div class="fgg"><label>Visibility</label>
+        <select id="e-active">
+          <option value="true">✅ Active — visible to customers</option>
+          <option value="false">🚫 Hidden — not visible</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid var(--gd)">
+      <button class="btn btn-outline btn-sm" onclick="closeEdit()">Cancel</button>
+      <button class="btn btn-gold btn-sm" id="editSaveBtn" onclick="saveEdit()">Save Changes →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ ADD CATEGORY MODAL ══════════════════ -->
+<div class="modal-bg" id="catModal">
+  <div class="modal-box" style="max-width:480px">
+    <button class="modal-close" onclick="closeCatModal()">✕</button>
+    <div class="modal-title" id="catModalTitle">Add <em>New Collection</em></div>
+
+    <div class="form-grid full" style="margin-bottom:14px">
+      <div class="fgg">
+        <label>Collection Name * <span style="color:var(--muted);font-size:9px">(e.g. Anjali, Meera, Kavya)</span></label>
+        <input id="cat-label" placeholder="e.g. Anjali" oninput="previewCatId()">
+        <div style="font-size:10px;color:var(--muted);margin-top:4px">
+          ID (auto): <strong id="cat-id-preview" style="color:var(--gold)">—</strong>
+          <span style="opacity:.6"> · Used internally & in product URLs</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-grid" style="margin-bottom:14px">
+      <div class="fgg">
+        <label>Emoji Icon</label>
+        <input id="cat-emoji" placeholder="🥻" maxlength="4" style="font-size:22px;text-align:center">
+      </div>
+      <div class="fgg">
+        <label>Subtitle <span style="color:var(--muted);font-size:9px">(shows under name)</span></label>
+        <input id="cat-subtitle" placeholder="e.g. Silk · Cotton · Festive">
+      </div>
+    </div>
+
+    <!-- Popular emojis -->
+    <div style="margin-bottom:20px">
+      <div style="font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Quick Emoji Pick</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="emoji-picks">
+        <span class="emoji-pick" onclick="pickEmoji('🥻')">🥻</span>
+        <span class="emoji-pick" onclick="pickEmoji('👗')">👗</span>
+        <span class="emoji-pick" onclick="pickEmoji('👘')">👘</span>
+        <span class="emoji-pick" onclick="pickEmoji('💍')">💍</span>
+        <span class="emoji-pick" onclick="pickEmoji('🧣')">🧣</span>
+        <span class="emoji-pick" onclick="pickEmoji('👜')">👜</span>
+        <span class="emoji-pick" onclick="pickEmoji('✨')">✨</span>
+        <span class="emoji-pick" onclick="pickEmoji('💎')">💎</span>
+        <span class="emoji-pick" onclick="pickEmoji('🌸')">🌸</span>
+        <span class="emoji-pick" onclick="pickEmoji('🪷')">🪷</span>
+        <span class="emoji-pick" onclick="pickEmoji('🧵')">🧵</span>
+        <span class="emoji-pick" onclick="pickEmoji('👒')">👒</span>
+        <span class="emoji-pick" onclick="pickEmoji('🎀')">🎀</span>
+        <span class="emoji-pick" onclick="pickEmoji('🌺')">🌺</span>
+        <span class="emoji-pick" onclick="pickEmoji('💐')">💐</span>
+        <span class="emoji-pick" onclick="pickEmoji('🦋')">🦋</span>
+      </div>
+    </div>
+
+    <div id="cat-msg" style="font-size:12px;padding:10px;margin-bottom:12px;display:none;text-align:center"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;padding-top:16px;border-top:1px solid var(--gd)">
+      <button class="btn btn-outline btn-sm" onclick="closeCatModal()">Cancel</button>
+      <button class="btn btn-gold btn-sm" id="catSaveBtn" onclick="saveCategory()">Create Collection →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="ticon"></span><span id="tmsg"></span></div>
+
+<script>
+'use strict';
+
+/* ══════════════════════════════════════════════════════
+   CONFIG
+   ══════════════════════════════════════════════════════ */
+
+// Smart API URL detection:
+// - If opened via http/https (via Express) → use same origin
+// - If someone accidentally opens as file:// → use localhost:3000
+function getApiBase() {
+  const p = window.location.protocol;
+  if (p === 'http:' || p === 'https:') {
+    return window.location.origin + '/api';
+  }
+  // Fallback for file:// (shouldn't happen in production)
+  return 'http://localhost:3000/api';
+}
+
+const API = getApiBase();
+let TOKEN     = localStorage.getItem('rr_token') || '';
+let allProds  = [];
+let editId    = null;
+let addFiles  = [];
+let editFiles = [];
+
+/* ══════════════════════════════════════════════════════
+   STARTUP — check server then decide what to show
+   ══════════════════════════════════════════════════════ */
+async function startupInit() {
+  // Show spinner, hide error
+  document.getElementById('startupSpinner').style.display = 'block';
+  document.getElementById('startupMsg').textContent = 'Connecting to server…';
+  document.getElementById('startup-error').style.display = 'none';
+
+  try {
+    const res  = await fetch(`${API}/health`, { signal: AbortSignal.timeout(5000) });
+    const data = await res.json();
+
+    if (!data.success) throw new Error('Server returned error');
+
+    // Server is up — now check if we have a valid token
+    document.getElementById('startupMsg').textContent = 'Server connected ✓';
+
+    if (TOKEN) {
+      try {
+        const meRes  = await fetch(`${API}/auth/me`, { headers: { Authorization: `Bearer ${TOKEN}` } });
+        const meData = await meRes.json();
+        if (meData.success && meData.user.role === 'admin') {
+          // Auto-login
+          showAdmin();
+          loadAll();
+          return;
+        }
+      } catch(_) {}
+      // Token stale
+      localStorage.removeItem('rr_token');
+      TOKEN = '';
+    }
+
+    // Show login
+    showLogin(data.db);
+
+  } catch(err) {
+    // Server not reachable
+    document.getElementById('startupSpinner').style.display = 'none';
+    document.getElementById('startupMsg').style.display = 'none';
+    document.getElementById('startup-error').style.display = 'block';
+  }
+}
+
+function showLogin(dbStatus) {
+  document.getElementById('startup').style.display = 'none';
+  document.getElementById('loginWrap').classList.add('visible');
+
+  const badge = document.getElementById('serverBadge');
+  badge.textContent = `✅ Server running · DB: ${dbStatus || 'connected'}`;
+  badge.className   = 'server-badge ok';
+}
+
+function showAdmin() {
+  document.getElementById('startup').style.display    = 'none';
+  document.getElementById('loginWrap').classList.remove('visible');
+  document.getElementById('adminShell').classList.add('visible');
+}
+
+/* ══════════════════════════════════════════════════════
+   AUTH
+   ══════════════════════════════════════════════════════ */
+async function doLogin() {
+  const email = document.getElementById('adEmail').value.trim();
+  const pass  = document.getElementById('adPass').value;
+  const msg   = document.getElementById('loginMsg');
+  const btn   = document.getElementById('loginBtn');
+
+  msg.className = 'login-msg';
+  if (!email || !pass) {
+    msg.textContent = 'Enter email and password';
+    msg.className   = 'login-msg show fail';
+    return;
+  }
+
+  btn.textContent = 'Signing in…';
+  btn.disabled    = true;
+
+  try {
+    const res  = await fetch(`${API}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password: pass }),
+    });
+    const data = await res.json();
+
+    if (data.success && data.user.role === 'admin') {
+      TOKEN = data.token;
+      localStorage.setItem('rr_token', TOKEN);
+      msg.textContent = `Welcome, ${data.user.name}!`;
+      msg.className   = 'login-msg show ok';
+      setTimeout(() => { showAdmin(); loadAll(); }, 600);
+    } else if (data.success && data.user.role !== 'admin') {
+      msg.textContent = '⛔ This account does not have admin access';
+      msg.className   = 'login-msg show fail';
+    } else {
+      msg.textContent = '❌ ' + (data.message || 'Invalid credentials');
+      msg.className   = 'login-msg show fail';
+    }
+  } catch(err) {
+    msg.innerHTML = '❌ Network error — is the server running?';
+    msg.className = 'login-msg show fail';
+  } finally {
+    btn.textContent = 'Sign In →';
+    btn.disabled    = false;
+  }
+}
+
+async function doLogout() {
+  try { await apiFetch('POST', '/auth/logout'); } catch(_) {}
+  localStorage.removeItem('rr_token');
+  TOKEN = '';
+  document.getElementById('adminShell').classList.remove('visible');
+  document.getElementById('loginWrap').classList.add('visible');
+  document.getElementById('loginMsg').className = 'login-msg';
+  document.getElementById('adPass').value = '';
+  toast('', 'Signed out');
+}
+
+/* ══════════════════════════════════════════════════════
+   API HELPER
+   ══════════════════════════════════════════════════════ */
+async function apiFetch(method, path, body = null, isForm = false) {
+  const opts = { method, headers: { Authorization: `Bearer ${TOKEN}` } };
+  if (body && !isForm) opts.headers['Content-Type'] = 'application/json';
+  if (body) opts.body = isForm ? body : JSON.stringify(body);
+  const res = await fetch(API + path, opts);
+  return res.json();
+}
+
+/* ══════════════════════════════════════════════════════
+   TABS
+   ══════════════════════════════════════════════════════ */
+function showTab(btn, tabId) {
+  document.querySelectorAll('.section').forEach(s  => s.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b  => b.classList.remove('on'));
+  document.getElementById('sec-' + tabId).classList.add('on');
+  if (btn) btn.classList.add('on');
+}
+
+/* ══════════════════════════════════════════════════════
+   LOAD ALL DATA
+   ══════════════════════════════════════════════════════ */
+function loadAll() {
+  loadDashboard();
+  loadProducts();
+  loadOrders();
+  loadReviews();
+  loadSubscribers();
+  loadCategories();
+  loadMessages();   // load messages and show unread badge
+}
+
+/* ══════════════════════════════════════════════════════
+   DASHBOARD
+   ══════════════════════════════════════════════════════ */
+async function loadDashboard() {
+  const data = await apiFetch('GET', '/admin/stats');
+  if (!data.success) return;
+  const { stats, recentOrders } = data;
+
+  document.getElementById('st-products').textContent   = stats.totalProducts;
+  document.getElementById('st-orders').textContent     = stats.totalOrders;
+  document.getElementById('st-users').textContent      = stats.totalUsers;
+  document.getElementById('st-revenue').textContent    = '₹' + (stats.revenue || 0).toLocaleString('en-IN');
+  document.getElementById('st-reviews').textContent    = stats.totalReviews ?? '—';
+
+  // Fetch message count separately
+  apiFetch('GET', '/contact').then(d => {
+    if (d.success) {
+      const unread = d.unreadCount || 0;
+      const msgEl  = document.getElementById('st-messages');
+      if (msgEl) msgEl.textContent = unread > 0 ? `${unread} new` : d.total || 0;
+      const badge = document.getElementById('msg-unread-badge');
+      if (badge) { badge.textContent = unread; badge.style.display = unread ? 'inline' : 'none'; }
+    }
+  });
+
+  const ro = document.getElementById('recentOrders');
+  if (!recentOrders.length) {
+    ro.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px">No orders yet</p>';
+    return;
+  }
+  ro.innerHTML = `<table class="ord-table">
+    <thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Method</th><th>Status</th><th>Date</th></tr></thead>
+    <tbody>${recentOrders.map(o => `
+      <tr>
+        <td style="color:var(--gold);font-family:var(--fd)">${o.orderId}</td>
+        <td>${o.user?.name || o.guestEmail || 'Guest'}</td>
+        <td style="color:var(--gold)">₹${o.total.toLocaleString('en-IN')}</td>
+        <td>${o.payment?.method || '—'}</td>
+        <td><span class="pill ${o.status === 'delivered' ? 'pill-active' : o.status === 'cancelled' ? 'pill-inactive' : 'pill-new'}">${o.status}</span></td>
+        <td style="color:var(--muted)">${fmtDate(o.createdAt)}</td>
+      </tr>`).join('')}
+    </tbody></table>`;
+}
+
+/* ══════════════════════════════════════════════════════
+   PRODUCTS
+   ══════════════════════════════════════════════════════ */
+async function loadProducts() {
+  const data = await apiFetch('GET', '/products?limit=100&sort=createdAt&order=desc');
+  if (!data.success) { toast('❌', 'Could not load products'); return; }
+  allProds = data.products;
+  renderProds(allProds);
+}
+
+function renderProds(prods) {
+  const tbody = document.getElementById('prodTbody');
+  const empty = document.getElementById('prodEmpty');
+
+  if (!prods.length) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = prods.map(p => `
+    <tr>
+      <td>
+        <img class="prod-img"
+          src="${API}/products/${p._id}/thumbnail"
+          alt="${p.name}"
+          onerror="this.style.opacity='.2'">
+      </td>
+      <td>
+        <div class="prod-name-cell">
+          <div class="name">${p.name}</div>
+          <div class="brand">${p.brand || ''}</div>
+          ${p.fabric ? `<div class="fabric">${p.fabric}</div>` : ''}
+        </div>
+      </td>
+      <td style="text-transform:capitalize;color:var(--muted)">${p.category}</td>
+      <td>
+        <span style="color:var(--gold);font-weight:500">₹${p.price.toLocaleString('en-IN')}</span>
+        ${p.oldPrice ? `<br><span style="color:var(--muted);font-size:10.5px;text-decoration:line-through">₹${p.oldPrice.toLocaleString('en-IN')}</span>` : ''}
+      </td>
+      <td style="color:${p.stock < 3 ? 'var(--err)' : 'inherit'}">${p.stock}</td>
+      <td>
+        ${p.badge ? `<span class="pill pill-${p.badge}">${p.badge}</span> ` : ''}
+        <span class="pill ${p.isActive ? 'pill-active' : 'pill-inactive'}">${p.isActive ? 'Active' : 'Hidden'}</span>
+      </td>
+      <td>
+        <div class="act-row">
+          <button class="btn btn-outline btn-sm" onclick="openEdit('${p._id}')">Edit</button>
+          <button class="btn btn-red btn-sm" onclick="hideProduct('${p._id}','${p.name.replace(/'/g,"\\'")}',${p.isActive})">
+            ${p.isActive ? 'Hide' : 'Show'}
+          </button>
+          <button class="btn btn-sm" style="background:#7f1d1d;color:#fff;border:none;cursor:pointer;padding:4px 10px;font-size:11px" onclick="deleteProduct('${p._id}','${p.name.replace(/\'/g,"\\\'")}')">
+            Delete
+          </button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function filterProds() {
+  const q      = document.getElementById('prodSearch').value.toLowerCase();
+  const cat    = document.getElementById('catFilter').value;
+  const status = document.getElementById('statusFilter').value;
+
+  renderProds(allProds.filter(p =>
+    (!cat    || p.category === cat) &&
+    (!status || (status === 'active' ? p.isActive : !p.isActive)) &&
+    (!q      || p.name.toLowerCase().includes(q) ||
+                (p.brand  || '').toLowerCase().includes(q) ||
+                (p.fabric || '').toLowerCase().includes(q))
+  ));
+}
+
+/* ══════════════════════════════════════════════════════
+   IMAGE PREVIEW
+   ══════════════════════════════════════════════════════ */
+function previewImgs(input, previewId, isAdd) {
+  const files = Array.from(input.files).slice(0, 5);
+  if (isAdd) addFiles = files; else editFiles = files;
+
+  document.getElementById(previewId).innerHTML = files.map((f, i) => {
+    const url = URL.createObjectURL(f);
+    return `<div class="img-prev">
+      ${i === 0 ? '<div class="cover-tag">Cover</div>' : ''}
+      <img src="${url}" alt="">
+      ${isAdd ? `<button class="del-btn" onclick="removeAddFile(${i})">✕</button>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function removeAddFile(idx) {
+  addFiles.splice(idx, 1);
+  const dt = new DataTransfer();
+  addFiles.forEach(f => dt.items.add(f));
+  const inp = document.getElementById('addImgFiles');
+  inp.files = dt.files;
+  previewImgs({ files: dt.files }, 'addPreviews', true);
+}
+
+/* ══════════════════════════════════════════════════════
+   ADD PRODUCT
+   ══════════════════════════════════════════════════════ */
+async function submitProduct() {
+  const btn   = document.getElementById('addSubmitBtn');
+  const name  = document.getElementById('p-name').value.trim();
+  const desc  = document.getElementById('p-desc').value.trim();
+  const cat   = document.getElementById('p-cat').value;
+  const price = document.getElementById('p-price').value;
+
+  if (!name || !desc || !cat || !price) {
+    toast('⚠️', 'Fill required fields: Name, Description, Category, Price');
+    return;
+  }
+
+  btn.textContent = 'Saving…';
+  btn.disabled    = true;
+
+  const fd = new FormData();
+  fd.append('name',     name);
+  fd.append('brand',        document.getElementById('p-brand').value    || 'Resham Rachna');
+  fd.append('description',  desc);
+  fd.append('category',     cat);
+  fd.append('price',        price);
+  fd.append('oldPrice',     document.getElementById('p-oldprice').value || '');
+  fd.append('stock',        document.getElementById('p-stock').value    || '10');
+  fd.append('badge',        document.getElementById('p-badge').value    || '');
+  fd.append('sku',          document.getElementById('p-sku').value      || '');
+  fd.append('fabric',       document.getElementById('p-fabric').value   || '');
+  fd.append('color',        document.getElementById('p-color').value    || '');
+  fd.append('work',         document.getElementById('p-work').value     || '');
+  fd.append('occasion',     document.getElementById('p-occasion').value || '');
+  fd.append('sizes',        document.getElementById('p-sizes').value    || 'Free Size');
+  fd.append('freeShipping', document.getElementById('p-free-shipping').value || 'true');
+  fd.append('shippingFee',  document.getElementById('p-shipping-fee')?.value || '0');
+  addFiles.forEach(f => fd.append('images', f));
+
+  try {
+    const res  = await fetch(`${API}/products`, {
+      method:  'POST',
+      headers: { Authorization: `Bearer ${TOKEN}` },
+      body:    fd,
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      toast('✅', `"${data.product.name}" added!`);
+      resetAddForm();
+      loadProducts();
+      loadDashboard();
+      setTimeout(() => showTab(document.querySelector('[data-tab=products]'), 'products'), 1200);
+    } else {
+      toast('❌', data.message || 'Failed to save product');
+    }
+  } catch(err) {
+    toast('❌', 'Network error: ' + err.message);
+  } finally {
+    btn.textContent = 'Save Product →';
+    btn.disabled    = false;
+  }
+}
+
+function toggleShip(form, type) {
+  const prefix = form === 'add' ? 'p' : 'e';
+  const isFree = type === 'free';
+  document.getElementById(`${prefix}-ship-free`).classList.toggle('active', isFree);
+  document.getElementById(`${prefix}-ship-paid`).classList.toggle('active', !isFree);
+  document.getElementById(`${prefix}-free-shipping`).value = isFree ? 'true' : 'false';
+  const feeWrap = document.getElementById(`${prefix}-ship-fee-wrap`);
+  if (feeWrap) feeWrap.style.display = isFree ? 'none' : 'block';
+}
+
+function resetAddForm() {
+  ['p-name','p-brand','p-desc','p-fabric','p-color','p-work','p-occasion','p-sizes','p-price','p-oldprice','p-sku']
+    .forEach(id => { const el = document.getElementById(id); if(el) el.value = id === 'p-brand' ? 'Resham Rachna' : ''; });
+  document.getElementById('p-stock').value = '10';
+  document.getElementById('p-cat').value   = '';
+  document.getElementById('p-badge').value = '';
+  document.getElementById('addPreviews').innerHTML = '';
+  document.getElementById('addImgFiles').value     = '';
+  addFiles = [];
+}
+
+/* ══════════════════════════════════════════════════════
+   EDIT PRODUCT
+   ══════════════════════════════════════════════════════ */
+async function openEdit(id) {
+  editId    = id;
+  editFiles = [];
+  document.getElementById('editPreviews').innerHTML = '';
+  document.getElementById('editImgFiles').value     = '';
+
+  const data = await apiFetch('GET', `/products/${id}`);
+  if (!data.success) { toast('❌', 'Could not load product'); return; }
+
+  const p = data.product;
+  document.getElementById('e-name').value     = p.name        || '';
+  document.getElementById('e-brand').value    = p.brand       || '';
+  document.getElementById('e-cat').value      = p.category    || '';
+  document.getElementById('e-badge').value    = p.badge       || '';
+  document.getElementById('e-sku').value      = p.sku         || '';
+  document.getElementById('e-desc').value     = p.description || '';
+  document.getElementById('e-fabric').value   = p.fabric      || '';
+  document.getElementById('e-color').value    = p.color       || '';
+  document.getElementById('e-work').value     = p.work        || '';
+  document.getElementById('e-occasion').value = p.occasion    || '';
+  document.getElementById('e-sizes').value    = (p.sizes || []).join(', ');
+  document.getElementById('e-price').value    = p.price       || '';
+  document.getElementById('e-oldprice').value = p.oldPrice    || '';
+  document.getElementById('e-stock').value    = p.stock       || 0;
+  document.getElementById('e-active').value   = p.isActive ? 'true' : 'false';
+
+  // Shipping
+  const isFree = p.freeShipping !== false;
+  toggleShip('edit', isFree ? 'free' : 'paid');
+  document.getElementById('e-shipping-fee').value = p.shippingFee || '';
+
+  document.getElementById('editModal').classList.add('open');
+}
+
+function closeEdit() {
+  document.getElementById('editModal').classList.remove('open');
+  editId = null;
+}
+
+async function saveEdit() {
+  if (!editId) return;
+  const btn = document.getElementById('editSaveBtn');
+  btn.textContent = 'Saving…';
+  btn.disabled    = true;
+
+  const fd = new FormData();
+  const fields = {
+    name: 'e-name', brand: 'e-brand', category: 'e-cat', badge: 'e-badge',
+    sku: 'e-sku', description: 'e-desc', fabric: 'e-fabric', color: 'e-color',
+    work: 'e-work', occasion: 'e-occasion', sizes: 'e-sizes',
+    price: 'e-price', oldPrice: 'e-oldprice', stock: 'e-stock', isActive: 'e-active'
+  };
+  Object.entries(fields).forEach(([key, elId]) => {
+    const val = document.getElementById(elId).value;
+    if (val !== '') fd.append(key, val);
+  });
+  fd.append('freeShipping', document.getElementById('e-free-shipping').value || 'true');
+  fd.append('shippingFee',  document.getElementById('e-shipping-fee')?.value || '0');
+  editFiles.forEach(f => fd.append('images', f));
+
+  try {
+    const res  = await fetch(`${API}/products/${editId}`, {
+      method:  'PUT',
+      headers: { Authorization: `Bearer ${TOKEN}` },
+      body:    fd,
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      toast('✅', 'Product updated!');
+      closeEdit();
+      loadProducts();
+      loadDashboard();
+    } else {
+      toast('❌', data.message || 'Update failed');
+    }
+  } catch(err) {
+    toast('❌', 'Network error');
+  } finally {
+    btn.textContent = 'Save Changes →';
+    btn.disabled    = false;
+  }
+}
+
+async function hideProduct(id, name, isCurrentlyActive) {
+  const action = isCurrentlyActive ? 'hide' : 'show';
+  if (!confirm(`${action === 'hide' ? 'Hide' : 'Show'} "${name}"?`)) return;
+
+  const fd = new FormData();
+  fd.append('isActive', isCurrentlyActive ? 'false' : 'true');
+
+  try {
+    const res  = await fetch(`${API}/products/${id}`, {
+      method: 'PUT', headers: { Authorization: `Bearer ${TOKEN}` }, body: fd,
+    });
+    const data = await res.json();
+    if (data.success) { toast('✅', `"${name}" ${action === 'hide' ? 'hidden' : 'visible'}`); loadProducts(); }
+    else toast('❌', data.message || 'Failed');
+  } catch(_) { toast('❌', 'Network error'); }
+}
+
+async function deleteProduct(id, name) {
+  if (!confirm(`⚠️ Permanently delete "${name}"?\n\nThis cannot be undone. All images and data will be lost.`)) return;
+  try {
+    const res  = await fetch(`${API}/products/${id}`, {
+      method: 'DELETE', headers: { Authorization: `Bearer ${TOKEN}` },
+    });
+    const data = await res.json();
+    if (data.success) {
+      toast('✅', `"${name}" deleted permanently`);
+      loadProducts();
+      loadDashboard();
+    } else toast('❌', data.message || 'Delete failed');
+  } catch(_) { toast('❌', 'Network error'); }
+}
+
+/* ══════════════════════════════════════════════════════
+   ORDERS
+   ══════════════════════════════════════════════════════ */
+async function loadOrders() {
+  const status = document.getElementById('ordStatusFilter')?.value || '';
+  const qs     = status ? `?status=${status}` : '';
+  const data   = await apiFetch('GET', `/orders${qs}`);
+
+  const tbody = document.getElementById('ordTbody');
+  const empty = document.getElementById('ordEmpty');
+
+  if (!data.success || !data.orders?.length) {
+    tbody.innerHTML     = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = data.orders.map(o => `
+    <tr>
+      <td style="color:var(--gold);font-family:var(--fd);font-size:13.5px">${o.orderId}</td>
+      <td>
+        <div>${o.user?.name || o.guestEmail || 'Guest'}</div>
+        <div style="font-size:10px;color:var(--muted)">${o.user?.email || ''}</div>
+      </td>
+      <td>${o.items?.length || 0} item${o.items?.length !== 1 ? 's' : ''}</td>
+      <td style="color:var(--gold);font-weight:500">₹${o.total.toLocaleString('en-IN')}</td>
+      <td style="text-transform:capitalize">${o.payment?.method || '—'}</td>
+      <td>
+        <select class="status-sel" onchange="updateOrderStatus('${o.orderId}', this.value)">
+          ${['placed','confirmed','processing','shipped','delivered','cancelled'].map(s =>
+            `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s.charAt(0).toUpperCase() + s.slice(1)}</option>`
+          ).join('')}
+        </select>
+      </td>
+      <td style="color:var(--muted);font-size:11px;white-space:nowrap">${fmtDate(o.createdAt)}</td>
+      <td><button class="btn btn-outline btn-sm" onclick='downloadAdminInvoice(${JSON.stringify(o)})' title="Download Invoice">⬇ Invoice</button></td>
+    </tr>`).join('');
+}
+
+async function updateOrderStatus(orderId, status) {
+  const data = await apiFetch('PUT', `/orders/${orderId}/status`, { status });
+  if (data.success) toast('✅', `Order ${orderId} → ${status}`);
+  else              toast('❌', 'Status update failed');
+}
+
+/* ══════════════════════════════════════════════════════
+   REVIEWS
+   ══════════════════════════════════════════════════════ */
+async function loadReviews() {
+  // Populate product dropdown for add review form
+  const sel = document.getElementById('ar-product');
+  if (sel && sel.options.length <= 1) {
+    const pd = await apiFetch('GET', '/products?limit=100');
+    if (pd.success) {
+      pd.products.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p._id;
+        opt.textContent = p.name;
+        sel.appendChild(opt);
+      });
+    }
+  }
+  const data = await apiFetch('GET', '/reviews/all');
+  const tbody = document.getElementById('reviewTbody');
+  const empty = document.getElementById('reviewEmpty');
+  const badge = document.getElementById('review-count-badge');
+
+  if (!data.success || !data.reviews?.length) {
+    if (tbody) tbody.innerHTML = '';
+    if (empty) empty.style.display = 'block';
+    if (badge) badge.textContent = '0 reviews';
+    return;
+  }
+
+  if (empty) empty.style.display = 'none';
+  if (badge) badge.textContent = `${data.total} review${data.total !== 1 ? 's' : ''} total`;
+
+  const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+
+  tbody.innerHTML = data.reviews.map(r => `
+    <tr>
+      <td>
+        <span style="color:var(--gold);font-size:13px;letter-spacing:1px">${stars(r.rating)}</span>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px">${r.rating}/5</div>
+      </td>
+      <td>
+        <div style="font-size:13px;font-weight:500">${r.name}</div>
+      </td>
+      <td style="max-width:280px">
+        <div style="font-size:12.5px;color:var(--text2);line-height:1.6;font-style:italic">"${r.comment}"</div>
+      </td>
+      <td>
+        <div style="font-size:12px;color:var(--gold)">${r.productName}</div>
+        <div style="font-size:10px;color:var(--muted)">${r.productBrand || ''}</div>
+      </td>
+      <td style="font-size:11px;color:var(--muted);white-space:nowrap">${fmtDate(r.createdAt)}</td>
+      <td>
+        <button class="btn btn-red btn-sm" onclick="deleteReview('${r.productId}','${r._id}','${r.name.replace(/'/g,"\\'")}')">
+          Delete
+        </button>
+      </td>
+    </tr>`).join('');
+}
+
+async function addAdminReview() {
+  const name    = document.getElementById('ar-name').value.trim();
+  const product = document.getElementById('ar-product').value;
+  const rating  = document.getElementById('ar-rating').value;
+  const comment = document.getElementById('ar-comment').value.trim();
+
+  if (!name || !product || !comment) { toast('⚠️', 'Please fill all fields'); return; }
+
+  const data = await apiFetch('POST', `/reviews/admin/${product}`, { name, rating: Number(rating), comment });
+  if (data.success) {
+    toast('✅', 'Review added successfully');
+    document.getElementById('ar-name').value    = '';
+    document.getElementById('ar-comment').value = '';
+    document.getElementById('ar-rating').value  = '5';
+    loadReviews();
+    loadDashboard();
+  } else {
+    toast('❌', data.message || 'Failed to add review');
+  }
+}
+
+async function deleteReview(productId, reviewId, name) {
+  if (!confirm(`Delete review by "${name}"? This cannot be undone.`)) return;
+  const data = await apiFetch('DELETE', `/reviews/${productId}/${reviewId}`);
+  if (data.success) {
+    toast('✅', 'Review deleted');
+    loadReviews();
+    loadDashboard();
+  } else {
+    toast('❌', data.message || 'Failed to delete review');
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   SUBSCRIBERS
+   ══════════════════════════════════════════════════════ */
+async function loadSubscribers() {
+  const data  = await apiFetch('GET', '/reviews/subscribers');
+  const tbody = document.getElementById('subTbody');
+  const empty = document.getElementById('subEmpty');
+  const badge = document.getElementById('sub-count-badge');
+
+  if (!data.success || !data.subscribers?.length) {
+    if (tbody) tbody.innerHTML = '';
+    if (empty) empty.style.display = 'block';
+    if (badge) badge.textContent = '0 subscribers';
+    return;
+  }
+
+  if (empty) empty.style.display = 'none';
+  if (badge) badge.textContent = `${data.count} active subscriber${data.count !== 1 ? 's' : ''}`;
+
+  tbody.innerHTML = data.subscribers.map((s, i) => `
+    <tr>
+      <td style="color:var(--muted);font-size:12px">${i + 1}</td>
+      <td style="font-size:13px;color:var(--gold)">${s.email}</td>
+      <td style="font-size:11px;color:var(--muted)">${fmtDate(s.createdAt)}</td>
+      <td>
+        <button class="btn btn-red btn-sm" onclick="removeSubscriber('${s._id}','${s.email.replace(/'/g,"\\'")}')">
+          Remove
+        </button>
+      </td>
+    </tr>`).join('');
+}
+
+async function removeSubscriber(id, email) {
+  if (!confirm(`Remove "${email}" from newsletter?`)) return;
+  const data = await apiFetch('DELETE', `/reviews/subscribers/${id}`);
+  if (data.success) {
+    toast('✅', `${email} removed`);
+    loadSubscribers();
+  } else {
+    toast('❌', data.message || 'Failed to remove subscriber');
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   UTILS
+   ══════════════════════════════════════════════════════ */
+function fmtDate(d) {
+  return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+let toastTimer;
+function toast(icon, msg) {
+  clearTimeout(toastTimer);
+  document.getElementById('ticon').textContent = icon;
+  document.getElementById('tmsg').textContent  = msg;
+  const t = document.getElementById('toast');
+  t.classList.add('in');
+  toastTimer = setTimeout(() => t.classList.remove('in'), 3200);
+}
+
+/* ══════════════════════════════════════════════════════
+   DRAG & DROP
+   ══════════════════════════════════════════════════════ */
+function setupDrop(zoneId, inputId, previewId, isAdd) {
+  const zone = document.getElementById(zoneId);
+  if (!zone) return;
+  zone.addEventListener('dragover',  e => { e.preventDefault(); zone.classList.add('drag'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); zone.classList.remove('drag');
+    const inp   = document.getElementById(inputId);
+    inp.files   = e.dataTransfer.files;
+    previewImgs(inp, previewId, isAdd);
+  });
+}
+setupDrop('addUploadZone', 'addImgFiles', 'addPreviews', true);
+
+/* ══════════════════════════════════════════════════════
+   KEYBOARD
+   ══════════════════════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeEdit(); closeCatModal(); }
+  if (e.key === 'Enter') {
+    if (document.getElementById('loginWrap').classList.contains('visible')) doLogin();
+  }
+});
+
+/* ══════════════════════════════════════════════════════
+   CATEGORIES — Full Management
+   ══════════════════════════════════════════════════════ */
+
+let _editingCatId = null;  // null = adding new, string = editing existing
+
+/* ── Open / Close modal ── */
+function openAddCategoryModal() {
+  _editingCatId = null;
+  document.getElementById('catModalTitle').innerHTML = 'Add <em>New Collection</em>';
+  document.getElementById('catSaveBtn').textContent = 'Create Collection →';
+  document.getElementById('cat-label').value    = '';
+  document.getElementById('cat-emoji').value    = '';
+  document.getElementById('cat-subtitle').value = '';
+  document.getElementById('cat-id-preview').textContent = '—';
+  document.getElementById('cat-msg').style.display = 'none';
+  document.getElementById('catModal').classList.add('open');
+}
+
+function openEditCategoryModal(id, label, emoji, subtitle) {
+  _editingCatId = id;
+  document.getElementById('catModalTitle').innerHTML = 'Edit <em>Collection</em>';
+  document.getElementById('catSaveBtn').textContent = 'Save Changes →';
+  document.getElementById('cat-label').value    = label;
+  document.getElementById('cat-emoji').value    = emoji;
+  document.getElementById('cat-subtitle').value = subtitle;
+  document.getElementById('cat-id-preview').textContent = id;
+  document.getElementById('cat-msg').style.display = 'none';
+  document.getElementById('catModal').classList.add('open');
+}
+
+function closeCatModal() {
+  document.getElementById('catModal').classList.remove('open');
+  _editingCatId = null;
+}
+
+/* ── Preview auto-generated ID as user types ── */
+function previewCatId() {
+  if (_editingCatId) return;  // don't preview when editing
+  const label = document.getElementById('cat-label').value;
+  const id    = label.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
+  document.getElementById('cat-id-preview').textContent = id || '—';
+}
+
+/* ── Pick emoji ── */
+function pickEmoji(e) {
+  document.getElementById('cat-emoji').value = e;
+}
+
+/* ── Load & render categories table ── */
+async function loadCategories() {
+  const tbody = document.getElementById('catTbody');
+  const empty = document.getElementById('catEmpty');
+  if (!tbody) return;
+
+  tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:30px"><div class="spinner" style="margin:0 auto"></div></td></tr>';
+
+  // Get all categories + product counts
+  const [catData, prodData] = await Promise.all([
+    apiFetch('GET', '/categories'),
+    apiFetch('GET', '/products?limit=100'),
+  ]);
+
+  if (!catData.success) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+
+  // Count products per category
+  const countMap = {};
+  if (prodData.success) {
+    prodData.products.forEach(p => {
+      countMap[p.category] = (countMap[p.category] || 0) + 1;
+    });
+  }
+
+  const cats = catData.categories;
+  if (!cats.length) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = cats.map(c => `
+    <tr>
+      <td style="font-size:28px;text-align:center">${c.emoji || '—'}</td>
+      <td>
+        <div style="font-family:var(--fd);font-size:17px;font-weight:400;margin-bottom:2px">${c.label}</div>
+        <div style="font-size:10px;color:var(--muted)">${c.subtitle || ''}</div>
+      </td>
+      <td>
+        <span style="background:var(--s2);border:1px solid var(--gd);padding:3px 10px;font-size:10px;color:var(--gold);font-family:monospace">${c.id}</span>
+      </td>
+      <td style="font-size:12px;color:var(--muted)">${c.subtitle || '—'}</td>
+      <td>
+        <span style="font-size:13px;font-weight:500;color:${countMap[c.id] ? 'var(--gold)' : 'var(--muted)'}">
+          ${countMap[c.id] || 0}
+        </span>
+      </td>
+      <td>
+        <div class="act-row">
+          <button class="btn btn-outline btn-sm"
+            onclick="openEditCategoryModal('${c.id}','${c.label.replace(/'/g,"\\'")}','${(c.emoji||'').replace(/'/g,"\\'")}','${(c.subtitle||'').replace(/'/g,"\\'")}')">
+            Edit
+          </button>
+          <button class="btn btn-red btn-sm"
+            onclick="deleteCategoryById('${c.id}','${c.label.replace(/'/g,"\\'")}')">
+            Delete
+          </button>
+        </div>
+      </td>
+    </tr>`).join('');
+
+  // Also refresh category dropdowns in Add/Edit product forms
+  refreshCategoryDropdowns(cats);
+}
+
+/* ── Refresh all category dropdowns across the admin ── */
+function refreshCategoryDropdowns(cats) {
+  const opts = cats.map(c => `<option value="${c.id}">${c.label}</option>`).join('');
+  const selects = ['p-cat', 'e-cat', 'catFilter'];
+  selects.forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const prefix = id === 'catFilter'
+      ? '<option value="">All Categories</option>'
+      : id === 'p-cat'
+        ? '<option value="">Select…</option>'
+        : '';
+    sel.innerHTML = prefix + opts;
+  });
+}
+
+/* ── Save (create or update) ── */
+async function saveCategory() {
+  const label    = document.getElementById('cat-label').value.trim();
+  const emoji    = document.getElementById('cat-emoji').value.trim();
+  const subtitle = document.getElementById('cat-subtitle').value.trim();
+  const msgEl    = document.getElementById('cat-msg');
+  const btn      = document.getElementById('catSaveBtn');
+
+  if (!label) {
+    msgEl.textContent = '⚠️ Collection name is required';
+    msgEl.style.cssText = 'display:block;color:var(--err);background:rgba(224,92,92,.08);border:1px solid rgba(224,92,92,.2);padding:10px';
+    return;
+  }
+
+  btn.textContent = 'Saving…';
+  btn.disabled    = true;
+
+  try {
+    let data;
+    if (_editingCatId) {
+      // Update existing
+      data = await apiFetch('PUT', `/categories/${_editingCatId}`, { label, emoji, subtitle });
+    } else {
+      // Create new
+      data = await apiFetch('POST', '/categories', { label, emoji, subtitle });
+    }
+
+    if (data.success) {
+      toast('✅', _editingCatId ? `"${label}" updated!` : `"${label}" collection created!`);
+      closeCatModal();
+      loadCategories();
+      loadDashboard();
+    } else {
+      msgEl.textContent = '❌ ' + (data.message || 'Failed');
+      msgEl.style.cssText = 'display:block;color:var(--err);background:rgba(224,92,92,.08);border:1px solid rgba(224,92,92,.2);padding:10px';
+    }
+  } catch(err) {
+    msgEl.textContent = '❌ Network error';
+    msgEl.style.cssText = 'display:block;color:var(--err);background:rgba(224,92,92,.08);border:1px solid rgba(224,92,92,.2);padding:10px';
+  } finally {
+    btn.textContent = _editingCatId ? 'Save Changes →' : 'Create Collection →';
+    btn.disabled    = false;
+  }
+}
+
+/* ── Delete category ── */
+async function deleteCategoryById(id, label) {
+  if (!confirm(`Delete collection "${label}"?\n\nNote: You cannot delete a collection that has active products.`)) return;
+  const data = await apiFetch('DELETE', `/categories/${id}`);
+  if (data.success) {
+    toast('✅', `"${label}" deleted`);
+    loadCategories();
+  } else {
+    toast('❌', data.message || 'Cannot delete');
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   CONTACT MESSAGES
+   ══════════════════════════════════════════════════════ */
+
+async function loadMessages() {
+  const list   = document.getElementById('msg-list');
+  const empty  = document.getElementById('msgEmpty');
+  const status = document.getElementById('msgStatusFilter')?.value || '';
+  if (!list) return;
+
+  list.innerHTML = '<div class="spinner" style="margin:30px auto"></div>';
+
+  const url  = status ? `/contact?status=${status}` : '/contact';
+  const data = await apiFetch('GET', url);
+
+  // Update unread badge in tab
+  const badge = document.getElementById('msg-unread-badge');
+  if (badge && data.unreadCount) {
+    badge.textContent   = data.unreadCount;
+    badge.style.display = 'inline';
+  } else if (badge) {
+    badge.style.display = 'none';
+  }
+
+  if (!data.success || !data.messages?.length) {
+    list.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  list.innerHTML = data.messages.map(m => `
+    <div class="msg-card ${m.status}" id="msgcard-${m._id}">
+      <div class="msg-head">
+        <div>
+          <div class="msg-sender">${m.name}</div>
+          <div class="msg-email">${m.email}</div>
+          <div class="msg-subject">${m.subject || 'General Enquiry'}</div>
+        </div>
+        <div class="msg-meta">
+          <div class="msg-date">${fmtDate(m.createdAt)}</div>
+          <div class="msg-status ${m.status}">${m.status.charAt(0).toUpperCase() + m.status.slice(1)}</div>
+        </div>
+      </div>
+      <div class="msg-body">${m.message}</div>
+      ${m.reply ? `<div style="margin:0 16px 12px;padding:10px 14px;background:rgba(82,196,138,.07);border:1px solid rgba(82,196,138,.15);font-size:12px;color:var(--text2)"><span style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:block;margin-bottom:4px">Your Reply</span>${m.reply}</div>` : ''}
+      <div class="msg-reply-box" id="replybox-${m._id}" style="display:none">
+        <textarea id="replytext-${m._id}" placeholder="Type your reply…">${m.reply || ''}</textarea>
+        <button class="btn btn-gold btn-sm" onclick="sendReply('${m._id}')">Send</button>
+      </div>
+      <div class="msg-actions">
+        ${m.status === 'unread' ? `<button class="btn btn-outline btn-sm" onclick="markMessage('${m._id}','read')">Mark Read</button>` : ''}
+        <button class="btn btn-outline btn-sm" onclick="toggleReplyBox('${m._id}')">💬 Reply</button>
+        <button class="btn btn-red btn-sm" onclick="deleteMessage('${m._id}')">Delete</button>
+      </div>
+    </div>`).join('');
+}
+
+function toggleReplyBox(id) {
+  const box = document.getElementById(`replybox-${id}`);
+  if (!box) return;
+  const open = box.style.display === 'none';
+  box.style.display = open ? 'flex' : 'none';
+  if (open) box.querySelector('textarea')?.focus();
+}
+
+async function sendReply(id) {
+  const reply = document.getElementById(`replytext-${id}`)?.value.trim();
+  if (!reply) return;
+  const data = await apiFetch('PUT', `/contact/${id}`, { status: 'replied', reply });
+  if (data.success) {
+    toast('✅', 'Reply saved');
+    loadMessages();
+  } else {
+    toast('❌', data.message || 'Failed');
+  }
+}
+
+async function markMessage(id, status) {
+  const data = await apiFetch('PUT', `/contact/${id}`, { status });
+  if (data.success) loadMessages();
+}
+
+async function deleteMessage(id) {
+  if (!confirm('Delete this message?')) return;
+  const data = await apiFetch('DELETE', `/contact/${id}`);
+  if (data.success) {
+    toast('✅', 'Message deleted');
+    loadMessages();
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   INVOICE — generates print-ready HTML invoice
+   ══════════════════════════════════════════════════════ */
+function downloadAdminInvoice(o) {
+  const dateStr  = new Date(o.createdAt).toLocaleDateString('en-IN', {day:'numeric',month:'long',year:'numeric'});
+  const shortId  = String(o.orderId || '').slice(-8).toUpperCase();
+  const fmtINR   = n => '₹' + Number(n).toLocaleString('en-IN');
+  const ship     = o.shipping || o.shippingAddress || {};
+
+  const itemRows = (o.items || []).map(i => `
+    <tr>
+      <td style="padding:10px 14px;border-bottom:1px solid #eee;font-size:13px">${i.name || ''}</td>
+      <td style="padding:10px 14px;border-bottom:1px solid #eee;font-size:13px;color:#666">${i.brand || ''}</td>
+      <td style="padding:10px 14px;border-bottom:1px solid #eee;font-size:13px;text-align:center">${i.qty || 1}</td>
+      <td style="padding:10px 14px;border-bottom:1px solid #eee;font-size:13px;text-align:right">${fmtINR(i.price)}</td>
+      <td style="padding:10px 14px;border-bottom:1px solid #eee;font-size:13px;text-align:right;font-weight:600">${fmtINR((i.price || 0) * (i.qty || 1))}</td>
+    </tr>`).join('');
+
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8">
+<title>Invoice #${shortId} – ReshamRachna</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Georgia',serif;color:#1a1510;background:#fff;padding:40px;max-width:800px;margin:0 auto}
+  .logo{font-size:26px;font-weight:700;letter-spacing:.08em;color:#B8862A}
+  .logo-sub{font-size:8px;letter-spacing:.5em;text-transform:uppercase;color:#8A7A60;margin-top:2px}
+  .header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #B8862A;padding-bottom:22px;margin-bottom:28px}
+  .inv-label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8A7A60;margin-bottom:5px}
+  .inv-num{font-size:22px;font-weight:700;color:#1a1510}
+  .inv-date{font-size:12px;color:#8A7A60;margin-top:3px}
+  .address-section{display:flex;gap:48px;margin-bottom:28px}
+  .address-block{flex:1}
+  .address-label{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#B8862A;margin-bottom:8px;font-weight:600}
+  .address-text{font-size:13px;line-height:1.8;color:#4A4030}
+  table{width:100%;border-collapse:collapse;margin-bottom:24px}
+  thead th{background:#FAF8F4;padding:10px 14px;text-align:left;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#B8862A;font-weight:600}
+  thead th:nth-child(3){text-align:center}
+  thead th:nth-child(4),thead th:nth-child(5){text-align:right}
+  .totals{width:320px;margin-left:auto}
+  .totals-row{display:flex;justify-content:space-between;padding:7px 0;font-size:13px;color:#4A4030;border-bottom:1px solid #eee}
+  .totals-row.grand{font-size:16px;font-weight:700;color:#1a1510;border-bottom:none;padding-top:12px}
+  .totals-row.grand span:last-child{color:#B8862A;font-size:20px}
+  .paid-badge{display:inline-block;background:#e8f5ee;color:#2E7D4F;border:1px solid #b7dfc9;padding:4px 14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-top:6px}
+  .footer-note{margin-top:32px;padding-top:18px;border-top:1px solid #eee;font-size:11px;color:#8A7A60;text-align:center;line-height:1.8}
+  @media print{.no-print{display:none}body{padding:20px}}
+</style></head><body>
+<div class="no-print" style="margin-bottom:20px;display:flex;gap:10px">
+  <button onclick="window.print()" style="padding:10px 24px;background:#B8862A;color:#fff;border:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer">Print / Save PDF</button>
+  <button onclick="window.close()" style="padding:10px 18px;background:transparent;color:#8A7A60;border:1px solid #ddd;font-size:12px;cursor:pointer">Close</button>
+</div>
+<div class="header">
+  <div>
+    <div class="logo">ReshamRachna</div>
+    <div class="logo-sub">Ethnic Wear</div>
+    <div style="font-size:11px;color:#8A7A60;margin-top:8px">sejalsharma5559@gmail.com</div>
+    <div style="font-size:11px;color:#8A7A60">@reshamrachna</div>
+  </div>
+  <div style="text-align:right">
+    <div class="inv-label">Tax Invoice</div>
+    <div class="inv-num">#${shortId}</div>
+    <div class="inv-date">${dateStr}</div>
+    <div class="paid-badge">✓ ${(o.payment?.status || 'paid').toUpperCase()}</div>
+  </div>
+</div>
+<div class="address-section">
+  <div class="address-block">
+    <div class="address-label">Billed To</div>
+    <div class="address-text">
+      <strong>${ship.fullName || o.user?.name || '—'}</strong><br>
+      ${ship.line1 || ''}<br>
+      ${ship.city || ''}, ${ship.state || ''} – ${ship.pin || ''}<br>
+      ${ship.phone || ''}<br>
+      ${ship.email || o.user?.email || ''}
+    </div>
+  </div>
+  <div class="address-block">
+    <div class="address-label">Payment</div>
+    <div class="address-text">
+      ${(o.payment?.method || '—').toUpperCase()}
+      ${o.payment?.transactionId ? `<br><span style="font-size:11px;color:#8A7A60">Ref: ${o.payment.transactionId}</span>` : ''}
+    </div>
+  </div>
+</div>
+<table>
+  <thead><tr>
+    <th>Product</th><th>Brand</th>
+    <th style="text-align:center">Qty</th>
+    <th style="text-align:right">Unit Price</th>
+    <th style="text-align:right">Total</th>
+  </tr></thead>
+  <tbody>${itemRows}</tbody>
+</table>
+<div class="totals">
+  <div class="totals-row"><span>Subtotal</span><span>${fmtINR(o.subtotal)}</span></div>
+  <div class="totals-row"><span>GST (5%)</span><span>${fmtINR(o.tax)}</span></div>
+  <div class="totals-row"><span>Shipping</span><span>${o.shippingFee === 0 ? 'Free' : fmtINR(o.shippingFee)}</span></div>
+  <div class="totals-row grand"><span>Total</span><span>${fmtINR(o.total)}</span></div>
+</div>
+<div class="footer-note">
+  Thank you for shopping with ReshamRachna ✦<br>
+  For returns/exchanges: sejalsharma5559@gmail.com | @reshamrachna<br>
+  This is a computer-generated invoice and does not require a signature.
+</div>
+</body></html>`;
+
+  const w = window.open('', '_blank', 'width=900,height=700');
+  if (w) { w.document.write(html); w.document.close(); }
+  else toast('⚠️', 'Pop-up blocked — please allow pop-ups');
+}
+
+/* ══════════════════════════════════════════════════════
+   THEME TOGGLE
+   ══════════════════════════════════════════════════════ */
+function toggleAdminTheme() {
+  const html = document.documentElement;
+  const isLight = html.classList.toggle('light');
+  localStorage.setItem('rr-admin-theme', isLight ? 'light' : 'dark');
+  const btn = document.getElementById('admin-theme-toggle');
+  if (btn) btn.textContent = isLight ? '🌙 Theme' : '☀️ Theme';
+}
+
+// Apply saved theme on load
+(function(){
+  const saved = localStorage.getItem('rr-admin-theme') || 'dark';
+  if (saved === 'light') {
+    document.documentElement.classList.add('light');
+    const btn = document.getElementById('admin-theme-toggle');
+    if (btn) btn.textContent = '☀️ Theme';
+  }
+})();
+
+/* ══════════════════════════════════════════════════════
+   BOOT
+   ══════════════════════════════════════════════════════ */
+startupInit();
+</script>
+</body>
+</html>

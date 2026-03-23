@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Contact Us — ReshamRachna</title>
+<script>
+(function(){ const h=document.documentElement; h.classList.remove('dark','light'); const t=localStorage.getItem('rr-theme'); h.classList.add(t==='dark'?'dark':'light'); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/nav.css">
+<link rel="stylesheet" href="../css/shop.css">
+<style>
+.page-hero{text-align:center;padding:110px 20px 52px;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(74,173,168,.06) 0%,transparent 60%),var(--bg);z-index:0}
+.page-hero-inner{position:relative;z-index:1}
+.page-eyebrow{font-size:9.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;justify-content:center;align-items:center;gap:12px}
+.page-eyebrow::before,.page-eyebrow::after{content:'✦';font-size:8px}
+.page-title{font-family:var(--fd);font-size:clamp(32px,6vw,64px);font-weight:700;line-height:1.1;margin-bottom:14px}
+.page-title em{font-style:italic;color:var(--gold2);font-weight:400}
+.page-sub{font-size:15px;color:var(--text2);max-width:480px;margin:0 auto;line-height:1.8}
+.divider{width:56px;height:2px;background:linear-gradient(to right,var(--gold),var(--gold2));margin:28px auto}
+
+.contact-wrap{max-width:1000px;margin:0 auto;padding:12px 20px 80px;display:grid;grid-template-columns:1fr;gap:32px}
+
+/* Contact info cards — only 2: email + instagram */
+.info-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+.info-card{background:var(--surface);border:1px solid rgba(212,168,83,.1);padding:24px 20px;text-align:center;transition:border-color .3s,transform .3s,background .3s}
+.info-card:hover{border-color:rgba(212,168,83,.28);transform:translateY(-3px)}
+.info-icon{font-size:28px;margin-bottom:10px}
+.info-label{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.info-value{font-size:13.5px;color:var(--text2);line-height:1.6;margin-bottom:10px}
+.info-action{display:inline-block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(212,168,83,.35);padding-bottom:2px;text-decoration:none;cursor:pointer;transition:color .3s,border-color .3s}
+.info-action:hover{color:var(--gold2);border-color:var(--gold2)}
+
+/* Form */
+.contact-form-box{background:var(--surface);border:1px solid rgba(212,168,83,.1);padding:28px 22px;transition:background .3s,border-color .3s}
+.form-title{font-family:var(--fd);font-size:24px;font-weight:700;margin-bottom:5px}
+.form-title em{font-style:italic;color:var(--gold2);font-weight:400}
+.form-subtitle{font-size:13px;color:var(--muted);margin-bottom:24px}
+.cform-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.cform-group label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.cform-group input,.cform-group select,.cform-group textarea{background:var(--surface2);border:1px solid rgba(212,168,83,.12);padding:12px 14px;color:var(--text);font-family:var(--fb);font-size:13.5px;outline:none;transition:border-color .3s,background .3s;width:100%;-webkit-appearance:none}
+.cform-group input:focus,.cform-group select:focus,.cform-group textarea:focus{border-color:var(--gold)}
+.cform-group select option{background:var(--surface2);color:var(--text)}
+.cform-group textarea{min-height:110px;resize:vertical}
+.cform-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-note{font-size:11px;color:var(--muted);margin-top:10px}
+#cf-error{font-size:12px;color:var(--err);margin-top:8px;display:none;padding:8px;background:rgba(224,92,106,.08);border:1px solid rgba(224,92,106,.2)}
+#form-success{display:none;text-align:center;padding:40px 20px}
+#form-success .icon{font-size:56px;margin-bottom:14px}
+#form-success h3{font-family:var(--fd);font-size:24px;font-weight:400;margin-bottom:8px;color:var(--gold)}
+#form-success p{font-size:14px;color:var(--text2);line-height:1.8}
+
+/* FAQ */
+.faq-box{background:var(--surface);border:1px solid rgba(212,168,83,.1);padding:28px 22px;transition:background .3s}
+.faq-title{font-family:var(--fd);font-size:22px;font-weight:700;margin-bottom:20px}
+.faq-title em{font-style:italic;color:var(--gold2);font-weight:400}
+.faq-item{border:1px solid rgba(212,168,83,.09);margin-bottom:8px;overflow:hidden;transition:border-color .3s}
+.faq-item:hover{border-color:rgba(212,168,83,.2)}
+.faq-q{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:13.5px;font-weight:500;transition:background .25s;user-select:none;gap:10px}
+.faq-q:hover{background:rgba(212,168,83,.04)}
+.faq-q.open{color:var(--gold)}
+.faq-icon{font-size:18px;color:var(--gold);transition:transform .3s;flex-shrink:0;line-height:1}
+.faq-icon.open{transform:rotate(45deg)}
+.faq-a{padding:0 18px;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s;font-size:13px;color:var(--text2);line-height:1.8}
+.faq-a.open{max-height:200px;padding:0 18px 14px}
+
+@media(min-width:600px){.cform-two{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.info-cards{grid-template-columns:1fr}.cform-two{grid-template-columns:1fr}}
+@media(min-width:900px){
+  .contact-wrap{grid-template-columns:1fr 1fr;gap:44px;padding:12px 60px 80px}
+}
+</style>
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="nav__row1">
+    <a href="/" class="nav__logo">
+      <span class="nav__logo-main">ReshamRachna</span>
+      <span class="nav__logo-sub">Ethnic Wear</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="/" >Home</a></li>
+      <li><a href="/#shop-section">Shop</a></li>
+      <li><a href="/about" >About</a></li>
+      <li><a href="/contact" class="active">Contact</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button class="nav__theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <div class="nav__sep"></div>
+      <a href="/" class="nav__signin-btn" style="text-decoration:none">← Back to Shop</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-eyebrow">Get in Touch</div>
+    <h1 class="page-title">We'd Love to<br><em>Hear from You</em></h1>
+    <p class="page-sub">Questions about an order, styling advice, or just want to say hello — we're here.</p>
+    <div class="divider"></div>
+  </div>
+</div>
+
+<div class="contact-wrap">
+
+  <!-- LEFT: Info cards + Form -->
+  <div>
+    <!-- 2 contact cards only: Email + Instagram -->
+    <div class="info-cards" style="margin-bottom:20px">
+      <div class="info-card">
+        <div class="info-icon">📧</div>
+        <div class="info-label">Email Us</div>
+        <div class="info-value">sejalsharma5559@gmail.com<br>Reply within 24 hrs</div>
+        <a href="mailto:sejalsharma5559@gmail.com" class="info-action">Send Email</a>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="color:var(--gold)">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </div>
+        <div class="info-label">Instagram</div>
+        <div class="info-value">@reshamrachna<br>DM us anytime</div>
+        <a href="https://www.instagram.com/reshamrachna" target="_blank" rel="noopener" class="info-action">Follow Us</a>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form-box">
+      <div id="form-success">
+        <div class="icon">✅</div>
+        <h3>Message Sent!</h3>
+        <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+      </div>
+      <div id="form-fields">
+        <h2 class="form-title">Send Us a <em>Message</em></h2>
+        <p class="form-subtitle">Fill the form and we'll get back to you shortly.</p>
+
+        <div class="cform-two">
+          <div class="cform-group">
+            <label>Your Name *</label>
+            <input id="cf-name" type="text" placeholder="Priya Sharma">
+          </div>
+          <div class="cform-group">
+            <label>Email Address *</label>
+            <input id="cf-email" type="email" placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div class="cform-group">
+          <label>Subject</label>
+          <select id="cf-subject">
+            <option value="">Select a topic…</option>
+            <option>Order Enquiry</option>
+            <option>Product Question</option>
+            <option>Sizing Help</option>
+            <option>Returns & Exchanges</option>
+            <option>Bulk / Wholesale</option>
+            <option>Collaboration</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="cform-group">
+          <label>Your Message *</label>
+          <textarea id="cf-message" placeholder="How can we help you?"></textarea>
+        </div>
+
+        <div id="cf-error"></div>
+        <button class="btn-gold" style="width:100%;padding:14px;margin-top:6px;font-size:10px" onclick="submitContactForm()">
+          <span>Send Message →</span>
+        </button>
+        <p class="form-note">We typically respond within 24 hours on business days.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: FAQ -->
+  <div class="faq-box">
+    <h3 class="faq-title">Frequently Asked <em>Questions</em></h3>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        How long does delivery take?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Standard delivery takes 5–7 business days across India. Express delivery (2–3 days) is available for select pin codes. You'll receive tracking details once your order ships.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Can I return or exchange a product?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Yes! We offer a 30-day hassle-free return policy. Products must be unworn, unwashed, and in original packaging. Contact us with your order ID to initiate a return.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Are your products 100% authentic?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Absolutely. Every product is sourced directly from verified artisans. We do not resell mass-manufactured items. Each piece comes with a quality assurance tag.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Do you offer bulk or wholesale pricing?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Yes! For bulk orders (10+ pieces) or wholesale inquiries, please email us at sejalsharma5559@gmail.com or fill the contact form selecting "Bulk / Wholesale".</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        What payment methods do you accept?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">We accept UPI, Credit/Debit cards, Net Banking, and Wallets via Razorpay. Cash on Delivery is also available across India.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        How do I track my order?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Once your order ships, you'll receive a tracking link via email. You can also log in to your account and view order status under "My Orders".</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer style="background:var(--surface);padding:26px 20px;border-top:1px solid rgba(212,168,83,.08);text-align:center;display:flex;flex-direction:column;align-items:center;gap:13px;transition:background .3s">
+  <a href="https://www.instagram.com/reshamrachna" target="_blank" rel="noopener" style="color:var(--muted);transition:color .3s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'" title="Instagram">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+  </a>
+  <div style="font-size:11px;color:var(--muted)">© 2026 ReshamRachna. Made with ❤️ in India.</div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav')?.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Theme toggle
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.classList.contains('dark');
+  html.classList.remove('dark', 'light');
+  if (isDark) {
+    html.classList.add('light');
+    localStorage.setItem('rr-theme', 'light');
+  } else {
+    html.classList.add('dark');
+    localStorage.setItem('rr-theme', 'dark');
+  }
+}
+
+// Contact form
+function submitContactForm() {
+  const name    = document.getElementById('cf-name').value.trim();
+  const email   = document.getElementById('cf-email').value.trim();
+  const subject = document.getElementById('cf-subject').value;
+  const message = document.getElementById('cf-message').value.trim();
+  const errEl   = document.getElementById('cf-error');
+  const submitBtn = document.querySelector('#form-fields .btn-gold');
+
+  errEl.style.display = 'none';
+  if (!name || !email || !message) {
+    errEl.textContent = 'Please fill in your name, email and message.';
+    errEl.style.display = 'block'; return;
+  }
+  if (!/\S+@\S+\.\S+/.test(email)) {
+    errEl.textContent = 'Please enter a valid email address.';
+    errEl.style.display = 'block'; return;
+  }
+
+  submitBtn.querySelector('span').textContent = 'Sending…';
+  submitBtn.disabled = true;
+
+  fetch('/api/contact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, subject, message }),
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      document.getElementById('form-fields').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    } else {
+      errEl.textContent = data.message || 'Something went wrong.';
+      errEl.style.display = 'block';
+      submitBtn.querySelector('span').textContent = 'Send Message →';
+      submitBtn.disabled = false;
+    }
+  })
+  .catch(() => {
+    errEl.textContent = 'Network error. Please try again.';
+    errEl.style.display = 'block';
+    submitBtn.querySelector('span').textContent = 'Send Message →';
+    submitBtn.disabled = false;
+  });
+}
+
+// FAQ accordion
+function toggleFaq(el) {
+  const icon = el.querySelector('.faq-icon');
+  const ans  = el.nextElementSibling;
+  const isOpen = ans.classList.contains('open');
+  document.querySelectorAll('.faq-a.open').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-q.open').forEach(q => q.classList.remove('open'));
+  document.querySelectorAll('.faq-icon.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) { ans.classList.add('open'); el.classList.add('open'); icon.classList.add('open'); }
+}
+</script>
+<script type="module">
+import { initCursor } from '../js/cursor.js';
+initCursor();
+</script>
+</body>
+</html>

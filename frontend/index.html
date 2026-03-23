@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ReshamRachna — Ethnic Wear & Indian Fashion</title>
+<meta name="description" content="Handpicked Indian ethnic wear — Sarees, Lehengas, Suits, Kurtis. Authentic craftsmanship delivered to your door.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script>
+// Apply theme instantly before page renders — prevents white flash
+(function(){ const h=document.documentElement; h.classList.remove('dark','light'); const t=localStorage.getItem('rr-theme'); h.classList.add(t==='dark'?'dark':'light'); })();
+</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/shop.css">
+<link rel="stylesheet" href="css/modals.css">
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+
+<style>
+/* ── Hero image frame ── */
+.hero__image-frame{width:100%;max-width:440px;height:540px;position:relative;flex-shrink:0}
+.hero__card-main{
+  position:absolute;top:0;left:40px;right:0;bottom:60px;
+  background:linear-gradient(155deg,var(--surface),var(--surface2));
+  border:1px solid rgba(212,168,83,.12);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+.hero__card-main::before{
+  content:'';position:absolute;top:14px;left:-14px;right:14px;bottom:-14px;
+  border:1px solid rgba(212,168,83,.07);z-index:-1;pointer-events:none;
+}
+.hero__emoji-wrap{
+  font-size:100px;filter:drop-shadow(0 18px 36px rgba(0,0,0,.5));
+  animation:float 6s ease-in-out infinite;
+  line-height:1;display:block;text-align:center;
+}
+.hero__card-label{
+  font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  background:rgba(6,5,10,.85);padding:8px 20px;
+  border-top:1px solid rgba(212,168,83,.12);
+  width:100%;text-align:center;position:absolute;bottom:0;left:0;right:0;
+}
+
+/* ── SPLASH SCREEN ─────────────────────────────────────────────────── */
+#splash {
+  position: fixed; inset: 0; z-index: 99999;
+  background: #06050A;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.splash-logo {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(30px, 7vw, 48px);
+  font-weight: 700; letter-spacing: 0.1em; color: #D4A853;
+  animation: splashFadeUp 0.9s ease both;
+}
+.splash-sub {
+  font-size: 9px; letter-spacing: 0.5em; text-transform: uppercase;
+  color: rgba(212,168,83,0.5);
+  animation: splashFadeUp 0.9s 0.25s ease both;
+}
+.splash-line {
+  width: 0; height: 1px;
+  background: linear-gradient(to right, transparent, #D4A853, transparent);
+  animation: splashLine 1.1s 0.15s ease forwards;
+}
+@keyframes splashFadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes splashLine {
+  from { width: 0; opacity: 0; }
+  to   { width: 140px; opacity: 1; }
+}
+</style>
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+</head>
+<body>
+
+<!-- ════ SPLASH SCREEN ════ -->
+<div id="splash">
+  <div class="splash-logo">ReshamRachna</div>
+  <div class="splash-line"></div>
+  <div class="splash-sub">Ethnic Wear</div>
+</div>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ════ MOBILE DRAWER ════ -->
+<div class="nav__mobile-drawer" id="mobileDrawer">
+  <div class="nav__mobile-logo">ReshamRachna</div>
+  <!-- Mobile search -->
+  <div class="nav__mobile-search">
+    <input class="nav__mobile-search-input" id="mob-search-input" type="text" placeholder="Search sarees, lehengas…" autocomplete="off">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  </div>
+  <ul class="nav__mobile-links">
+    <li><a href="/" onclick="closeMobileDrawer()">Home</a></li>
+    <li><a href="#shop-section" onclick="closeMobileDrawer();document.getElementById('shop-section').scrollIntoView({behavior:'smooth'})">Shop</a></li>
+    <li><a href="/about" onclick="closeMobileDrawer()">About</a></li>
+    <li><a href="/contact" onclick="closeMobileDrawer()">Contact</a></li>
+  </ul>
+  <div class="nav__mobile-divider"></div>
+  <div class="nav__mobile-actions">
+    <button id="mob-signin-btn" class="nav__mobile-signin" onclick="closeMobileDrawer();window.__auth&&window.__auth.openModal('login')">Sign In</button>
+    <div id="mob-user-info" class="nav__mobile-user" style="display:none">
+      <div class="nav__mobile-avatar" id="mob-avatar">?</div>
+      <div id="mob-username" class="nav__mobile-username">User</div>
+    </div>
+    <button class="nav__mobile-theme" id="mob-theme-toggle" onclick="toggleTheme()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      <span id="mob-theme-label">Dark Mode</span>
+    </button>
+  </div>
+</div>
+
+<!-- ════ NAV ════ -->
+<nav class="nav" id="mainNav">
+  <!-- Row 1: Logo + icons -->
+  <div class="nav__row1">
+    <a href="/" class="nav__logo">
+      <span class="nav__logo-main">ReshamRachna</span>
+      <span class="nav__logo-sub">Ethnic Wear</span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="nav__links">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="#shop-section" onclick="document.getElementById('shop-section').scrollIntoView({behavior:'smooth'});return false">Shop</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+
+    <!-- Desktop search bar -->
+    <div class="nav__search-wrap">
+      <input class="nav__search-input" id="search-input" type="text" placeholder="Search products…" autocomplete="off">
+      <span class="nav__search-icon">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
+    </div>
+
+    <!-- Right actions -->
+    <div class="nav__actions">
+      <button class="nav__theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+      <div class="nav__sep"></div>
+      <button class="icon-btn" id="wish-btn" title="Wishlist">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        <span class="badge-dot red" id="wish-badge" style="display:none">0</span>
+      </button>
+      <button class="icon-btn" id="cart-btn" title="Cart">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="badge-dot" id="cart-badge">0</span>
+      </button>
+      <div class="nav__sep"></div>
+      <div class="nav__avatar" id="nav-avatar" style="display:none" onclick="window.__auth&&window.__auth.openModal('user')">PS</div>
+      <button class="nav__signin-btn" id="account-btn">Sign In</button>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Row 2: Mobile search bar (hidden on desktop) -->
+  <div class="nav__row2">
+    <div class="nav__mob-search-wrap">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="nav__mob-search-input" id="mob-search-input" type="text" placeholder="Search products…" autocomplete="off">
+    </div>
+  </div>
+</nav>
+
+<!-- ════ SEARCH ════ -->
+<div class="search-overlay" id="search-overlay">
+  <div class="search-overlay__inner">
+    <input class="search-overlay__input" id="search-overlay-input" placeholder="Search sarees, lehengas, suits…" autocomplete="off">
+    <button class="search-overlay__close" id="search-close">✕</button>
+  </div>
+  <div class="search-overlay__hints" id="search-hints"></div>
+</div>
+
+<!-- ════ HERO ════ -->
+<section class="hero" id="hero-section">
+
+  <!-- VIDEO BACKGROUND — mobile only, fullscreen like karaclo.in -->
+  <div class="hero-video-wrap">
+    <video
+      class="hero-video"
+      id="hero-video"
+      autoplay muted loop playsinline webkit-playsinline
+      preload="auto"
+      disablePictureInPicture
+    >
+      <!-- Mobile: portrait crop 9:16 via Cloudinary transform — fixes lag on vertical screens -->
+      <source media="(max-width: 899px)"
+        src="https://res.cloudinary.com/dcwv9zmn5/video/upload/w_640,ar_9:16,c_fill,g_center,q_auto/v1774071778/IMG_9016_1_r5y5mj.mp4"
+        type="video/mp4">
+      <!-- Desktop: full landscape original -->
+      <source
+        src="https://res.cloudinary.com/dcwv9zmn5/video/upload/q_auto,f_auto/v1774071778/IMG_9016_1_r5y5mj.mp4"
+        type="video/mp4">
+    </video>
+    <div class="hero-video-overlay"></div>
+  </div>
+  <!-- Static background layers — desktop / fallback -->
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb--1"></div>
+  <div class="hero-orb hero-orb--2"></div>
+
+  <!-- Left content — minimal on mobile, editorial on desktop -->
+  <div class="hero__left">
+    <h1 class="hero__title">
+      <span class="hero__title-line" style="--d:0">Wear the</span>
+      <span class="hero__title-line" style="--d:1"><em>Art of India</em></span>
+    </h1>
+
+    <p class="hero__sub">Handcrafted ethnic wear by master artisans.</p>
+
+    <div class="hero__btns">
+      <button class="btn-gold hero-btn-anim" id="btn-shop-now" style="--d:2">
+        <span>Explore Collections</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ════ HERO RIGHT SHOWCASE — COMMENTED OUT ════
+       Uncomment when you have real product photos to display here.
+  <div class="hero__right">
+    <div class="hero-showcase">
+      <div class="hero-card" id="hero-card-main">
+        <div class="hero-card__img" id="hero-card-img">
+          <img id="hero-prod-img" src="" alt="" onerror="this.style.display='none'">
+          <div class="hero-card__fallback" id="hero-fallback">🥻</div>
+        </div>
+        <div class="hero-card__info">
+          <div class="hero-card__collection" id="hero-card-collection">Sakhi Collection</div>
+          <div class="hero-card__name" id="hero-card-name">Banarasi Silk Saree</div>
+          <div class="hero-card__price" id="hero-card-price">₹4,999</div>
+        </div>
+      </div>
+      <div class="hero-float hero-float--tl"><div class="hero-float__inner">HANDWOVEN</div></div>
+      <div class="hero-float hero-float--br"><div class="hero-float__inner">ARTISAN CRAFT</div></div>
+      <div class="hero-ring">
+        <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="80" cy="80" r="70" stroke="rgba(212,168,83,0.15)" stroke-width="1"/>
+          <circle cx="80" cy="80" r="70" stroke="url(#gold-grad)" stroke-width="1.5"
+            stroke-dasharray="220 220" stroke-dashoffset="220" id="hero-ring-path"
+            stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="gold-grad" x1="0" y1="0" x2="160" y2="160">
+              <stop offset="0%" stop-color="#D4A853"/>
+              <stop offset="100%" stop-color="#F5DFA0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="hero-ring__text">INDIA'S<br>FINEST</div>
+      </div>
+    </div>
+  </div>
+  ════ END HERO RIGHT SHOWCASE ════ -->
+
+  <!-- Scroll down indicator -->
+  <div class="scroll-ind">
+    <span>Scroll</span>
+    <div class="scroll-ind-line"></div>
+  </div>
+
+  <!-- Mobile scroll hint -->
+  <div class="hero-scroll-hint" id="hero-scroll-hint" onclick="document.getElementById('ticker-section').scrollIntoView({behavior:'smooth'})">
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- ════ TICKER ════ -->
+<div class="ticker" id="ticker-section"><div class="ticker__track" id="ticker-track"></div></div>
+
+<!-- ════ FEATURES ════ -->
+<div class="features-strip">
+  <div class="features-grid">
+    <div class="feat-item"><div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/><path d="M9 21v-6a2 2 0 012-2h2a2 2 0 012 2v6"/></svg></div><div><div class="feat-title">Free Shipping</div><div class="feat-sub">On all orders, always</div></div></div>
+    <div class="feat-item"><div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="feat-title">100% Authentic</div><div class="feat-sub">Handpicked by experts</div></div></div>
+    <div class="feat-item"><div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg></div><div><div class="feat-title">Easy Returns</div><div class="feat-sub">30-day hassle-free policy</div></div></div>
+    <div class="feat-item"><div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><div><div class="feat-title">Secure Payment</div><div class="feat-sub">Razorpay encrypted</div></div></div>
+  </div>
+</div>
+
+<!-- ════ BANNER SLIDESHOW ════ -->
+<div class="banner-section" id="banner">
+  <div class="slide slide--gold active">
+    <div class="slide__bg"></div>
+    <div class="slide__inner">
+      <div>
+        <div class="slide__tag">New Arrivals 2026</div>
+        <h2 class="slide__h">The <em>Sakhi</em><br>Collection</h2>
+        <p class="slide__p">For the friend, the companion — pieces that celebrate togetherness and tradition in every thread.</p>
+        <button class="slide__btn" onclick="goCat('sakhi')">Explore Sakhi →</button>
+      </div>
+      <div class="slide__emoji">🥻</div>
+    </div>
+  </div>
+  <div class="slide slide--green">
+    <div class="slide__bg"></div>
+    <div class="slide__inner">
+      <div>
+        <div class="slide__tag">Festive Season</div>
+        <h2 class="slide__h"><em>Fanna</em><br>Collection</h2>
+        <p class="slide__p">Lose yourself in bold colours, rich embroidery and fearless style. Made for women who dare.</p>
+        <button class="slide__btn" onclick="goCat('fanna')">Explore Fanna →</button>
+      </div>
+      <div class="slide__emoji">💃</div>
+    </div>
+  </div>
+  <div class="slide slide--rose">
+    <div class="slide__bg"></div>
+    <div class="slide__inner">
+      <div>
+        <div class="slide__tag">Modern Heritage</div>
+        <h2 class="slide__h"><em>Geet 2.0</em><br>Collection</h2>
+        <p class="slide__p">The modern chapter. Contemporary cuts meet age-old artistry in our freshest collection.</p>
+        <button class="slide__btn" onclick="goCat('geet2')">Explore Geet 2.0 →</button>
+      </div>
+      <div class="slide__emoji">✨</div>
+    </div>
+  </div>
+  <button class="slide-arr slide-arr--prev" onclick="moveSlide(-1)">‹</button>
+  <button class="slide-arr slide-arr--next" onclick="moveSlide(1)">›</button>
+  <div class="slide-dots">
+    <div class="sdot on" onclick="goSlide(0)"></div>
+    <div class="sdot"    onclick="goSlide(1)"></div>
+    <div class="sdot"    onclick="goSlide(2)"></div>
+  </div>
+</div>
+
+
+
+<!-- ════ SHOP ════ -->
+<section class="shop-sec" id="shop-section">
+  <div class="shop-top">
+    <div class="eyebrow center">Our Collections</div>
+    <h2 class="sec-title" style="text-align:center">Shop by <em>Collection</em></h2>
+  </div>
+  <div class="cat-landing-grid" id="cat-landing-grid">
+    <div class="spinner-wrap"><div class="spinner"></div></div>
+  </div>
+</section>
+
+<!-- ════ TESTIMONIALS ════ -->
+<section class="testi-sec" id="testi-section">
+  <div class="testi-header">
+    <div class="eyebrow center">Customer Stories</div>
+    <h2 class="sec-title">What Our <em>Customers Say</em></h2>
+    <div class="testi-divider"></div>
+  </div>
+
+  <!-- Slider wrapper -->
+  <div class="tslider-wrap">
+    <button class="tslider-arr tslider-arr--prev" id="tprev" aria-label="Previous">‹</button>
+    <div class="tslider-viewport">
+      <div class="tslider-track" id="tslider-track">
+        <!-- Reviews loaded dynamically from API -->
+        <div class="testi-empty" id="testi-loading">
+          <div class="testi-empty__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.3"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <p class="testi-empty__text">Loading reviews…</p>
+        </div>
+      </div>
+    </div>
+    <button class="tslider-arr tslider-arr--next" id="tnext" aria-label="Next">›</button>
+  </div>
+
+  <!-- Dot indicators -->
+  <div class="tslider-dots" id="tslider-dots"></div>
+
+  <!-- Write a Review CTA -->
+  <div style="text-align:center;margin-top:40px">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Have you shopped with us? Share your experience!</p>
+    <button class="btn-outline" onclick="openWriteReviewModal()" style="padding:11px 32px;font-size:10px">Write a Review</button>
+  </div>
+</section>
+
+<!-- ════ WRITE REVIEW MODAL ════ -->
+<div class="modal-backdrop review-backdrop" id="review-backdrop"></div>
+<div class="modal" id="review-modal" style="width:min(500px,94vw);padding:40px;max-height:90vh;overflow-y:auto">
+  <button class="modal__close" id="review-modal-close">✕</button>
+  <div style="font-family:var(--fd);font-size:24px;font-weight:700;margin-bottom:6px">Share Your Review</div>
+  <div style="font-size:11px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:28px">ReshamRachna — Your Experience</div>
+
+  <!-- Star rating -->
+  <div style="margin-bottom:18px">
+    <div style="font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Your Rating *</div>
+    <div class="star-picker" id="star-picker">
+      <span class="star-pick" data-val="1">★</span>
+      <span class="star-pick" data-val="2">★</span>
+      <span class="star-pick" data-val="3">★</span>
+      <span class="star-pick" data-val="4">★</span>
+      <span class="star-pick" data-val="5">★</span>
+    </div>
+    <div style="font-size:10px;color:var(--muted);margin-top:5px" id="star-label">Click to rate</div>
+  </div>
+
+  <!-- Product selection -->
+  <div class="form-group" style="margin-bottom:14px">
+    <label>Select Product *</label>
+    <select id="rv-product-select" style="background:var(--surface2);border:1px solid rgba(212,168,83,.12);padding:11px 13px;color:var(--text);font-family:var(--fb);font-size:13px;outline:none;width:100%;transition:border-color .3s;-webkit-appearance:none;cursor:none">
+      <option value="">Loading products…</option>
+    </select>
+  </div>
+
+  <!-- Name (pre-filled if logged in) -->
+  <div class="form-group" style="margin-bottom:14px">
+    <label>Your Name *</label>
+    <input id="rv-name" type="text" placeholder="Your name">
+  </div>
+
+  <!-- Comment -->
+  <div class="form-group" style="margin-bottom:22px">
+    <label>Your Review *</label>
+    <textarea id="rv-comment" style="background:var(--surface2);border:1px solid rgba(212,168,83,.12);padding:12px 14px;color:var(--text);font-family:var(--fb);font-size:13px;outline:none;width:100%;resize:vertical;min-height:100px;transition:border-color .3s" placeholder="What did you love about this product?"></textarea>
+  </div>
+
+  <div id="rv-msg" style="font-size:12px;padding:10px;margin-bottom:12px;display:none;text-align:center;border-radius:1px"></div>
+  <button class="btn-gold" style="width:100%;padding:14px" id="rv-submit-btn"><span>Submit Review →</span></button>
+</div>
+
+<!-- ════ ABOUT ════ -->
+<section class="about-sec" id="about-sec">
+  <div class="about-grid">
+    <div class="about-quote-box">
+      <div class="about-quote-bg-grid"></div>
+      <div class="about-quote-corner about-quote-corner--tl"></div>
+      <div class="about-quote-corner about-quote-corner--tr"></div>
+      <div class="about-quote-corner about-quote-corner--bl"></div>
+      <div class="about-quote-corner about-quote-corner--br"></div>
+      <div class="about-quote-inner">
+        <div class="about-big-q">"</div>
+        <p class="about-quote-text">Every thread tells a story of India's heritage — woven with patience, worn with pride.</p>
+        <div class="about-quote-line"></div>
+        <div class="about-quote-author">The ReshamRachna Studio</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="eyebrow">About ReshamRachna</div>
+      <h2 class="sec-title" style="margin-bottom:20px">Rooted in <em>Craftsmanship</em></h2>
+      <p style="font-size:14.5px;line-height:1.9;color:var(--text2);margin-bottom:14px">ReshamRachna is a homegrown label rooted in craftsmanship, detail, and thoughtful design. We create pieces that bring together traditional embroidery techniques and contemporary aesthetics — clothing that feels timeless and relevant.</p>
+      <p style="font-size:14.5px;line-height:1.9;color:var(--text2);margin-bottom:14px">Every garment is carefully crafted in collaboration with local artisans and skilled tailors. Unlike mass-produced fashion, our process focuses on precision, limited production, and preserving the essence of handmade work.</p>
+      <p style="font-size:14.5px;line-height:1.9;color:var(--text2);margin-bottom:20px">Our name says it all — <em style="font-style:italic;color:var(--gold2)">Resham</em> (silk) and <em style="font-style:italic;color:var(--gold2)">Rachna</em> (creation). We create with silk. We create with soul.</p>
+      <div class="about-vals">
+        <div class="aval"><div class="aval-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div class="aval-title">Handmade Always</div><div class="aval-text">Never mass-produced</div></div>
+        <div class="aval"><div class="aval-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div><div class="aval-title">Thoughtful Design</div><div class="aval-text">Traditional meets contemporary</div></div>
+        <div class="aval"><div class="aval-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><div class="aval-title">Local Artisans</div><div class="aval-text">Fairly compensated craft</div></div>
+        <div class="aval"><div class="aval-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="aval-title">Quality Over Quantity</div><div class="aval-text">Limited, carefully checked</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CONTACT ════ -->
+<section class="contact-sec" id="contact-sec">
+  <div class="eyebrow center" style="margin-bottom:12px">Stay Connected</div>
+  <h2 class="sec-title" style="margin-bottom:10px">Get <em>Exclusive</em> Offers</h2>
+  <p style="color:var(--text2);font-size:14px;max-width:440px;margin:0 auto;line-height:1.8">
+    Subscribe for new collections, festive sales, and stories from our artisans.
+  </p>
+  <div class="nl-form">
+    <input class="nl-input" id="newsletter-email" type="email" placeholder="Enter your email address">
+    <button class="nl-btn" id="nl-subscribe-btn" onclick="doSubscribe()">Subscribe</button>
+  </div>
+  <div class="contact-blocks" style="grid-template-columns:1fr 1fr;max-width:400px;margin:36px auto 0">
+    <div class="cblock"><div class="cblock-icon">📧</div><div class="cblock-label">Email Us</div><div class="cblock-val">sejalsharma5559@gmail.com</div></div>
+    <div class="cblock">
+      <div class="cblock-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color:var(--gold)">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+      </div>
+      <div class="cblock-label">Instagram</div>
+      <div class="cblock-val"><a href="https://www.instagram.com/reshamrachna" target="_blank" rel="noopener" style="color:var(--gold2);text-decoration:none">@reshamrachna</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="foot-grid">
+    <!-- Brand -->
+    <div>
+      <div class="foot-logo">ReshamRachna</div>
+      <div class="foot-logo-sub">Ethnic Wear</div>
+      <p class="foot-about">Celebrating India's textile heritage one garment at a time. Handcrafted with love by artisans.</p>
+      <div class="foot-social">
+        <a href="https://www.instagram.com/reshamrachna" target="_blank" rel="noopener" class="soc-btn" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <!-- Links -->
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h4>Collections</h4>
+        <ul class="foot-links">
+          <li><a href="#" onclick="goCat('sakhi')">Sakhi</a></li>
+          <li><a href="#" onclick="goCat('priya')">Priya</a></li>
+          <li><a href="#" onclick="goCat('sundari')">Sundari</a></li>
+          <li><a href="#" onclick="goCat('fanna')">Fanna</a></li>
+          <li><a href="#" onclick="goCat('masakali')">Masakali</a></li>
+          <li><a href="#" onclick="goCat('geet')">Geet</a></li>
+          <li><a href="#" onclick="goCat('geet2')">Geet 2.0</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Company</h4>
+        <ul class="foot-links">
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/contact">Contact Us</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-copy">© 2026 ReshamRachna. All rights reserved. Made with ❤️ in India.</div>
+    <div class="foot-pay">
+      <span class="pay-pill">Razorpay</span>
+      <span class="pay-pill">UPI</span>
+      <span class="pay-pill">COD</span>
+      <span class="pay-pill">Cards</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ════ PRODUCT MODAL ════ -->
+<div class="modal-backdrop product-backdrop"></div>
+<div class="modal product-modal">
+  <button class="modal__close" id="modal-close-btn">✕</button>
+  <div class="product-modal__grid">
+    <div class="product-modal__image" id="modal-image"></div>
+    <div class="product-modal__info">
+      <div class="product-modal__brand" id="modal-brand"></div>
+      <div class="product-modal__name"  id="modal-name"></div>
+      <div class="product-modal__meta"  id="modal-meta"></div>
+      <p   class="product-modal__desc"  id="modal-desc"></p>
+      <div class="product-modal__price-row">
+        <span class="price-main" id="modal-price"></span>
+        <span class="price-was"  id="modal-old"></span>
+        <span class="price-save" id="modal-save" style="display:none"></span>
+      </div>
+      <div id="modal-sizes-wrap" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <span class="size-label">Select Size</span>
+          <button class="size-chart-link" onclick="openSizeChart()">Size Guide ↗</button>
+        </div>
+        <div class="size-grid" id="modal-size-grid"></div>
+      </div>
+      <div class="qty-row">
+        <span class="qty-label">Quantity</span>
+        <div class="qty-control">
+          <button class="qty-control__btn" id="modal-qty-dec">−</button>
+          <span   class="qty-control__value" id="modal-qty">1</span>
+          <button class="qty-control__btn" id="modal-qty-inc">+</button>
+        </div>
+      </div>
+      <div class="product-modal__actions">
+        <button class="btn-gold" id="modal-add-cart"><span>Add to Cart</span></button>
+        <button class="btn-wishlist" id="modal-wish-btn">♡</button>
+      </div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(212,168,83,.08)">
+        <div class="stars" id="modal-stars"></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px" id="modal-review-count"></div>
+      </div>
+    </div>
+  </div>
+  <div class="product-modal__reviews" id="modal-reviews-section" style="display:none">
+    <h4 class="reviews-title">Customer Reviews</h4>
+    <div id="modal-reviews-list"></div>
+  </div>
+</div>
+
+<!-- ════ CART ════ -->
+<div class="cart-shade"></div>
+<div class="cart-drawer">
+  <div class="cart-drawer__head">
+    <h3 class="cart-drawer__title">Your Cart</h3>
+    <button class="icon-btn" onclick="window.__cart && window.__cart.close()">✕</button>
+  </div>
+  <div class="cart-drawer__body" id="cart-body">
+    <div class="cart-empty"><div class="cart-empty__icon">🛍</div><p>Your cart is empty</p></div>
+  </div>
+  <div class="cart-drawer__footer" id="cart-footer" style="display:none">
+    <div class="cart-summary">
+      <div class="summary-row"><span>Subtotal</span><span id="sum-subtotal">₹0</span></div>
+      <div class="summary-row"><span>GST (5%)</span><span id="sum-tax">₹0</span></div>
+      <div class="summary-row"><span>Shipping</span><span id="sum-ship">Free</span></div>
+      <div class="summary-row total"><span>Total</span><span id="sum-total">₹0</span></div>
+    </div>
+    <button class="btn-gold" style="width:100%;padding:15px" id="checkout-btn"><span>Checkout →</span></button>
+    <button class="btn-outline" style="width:100%;padding:11px;margin-top:8px" id="continue-shopping">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- ════ AUTH MODAL ════ -->
+<div class="modal-backdrop auth-backdrop"></div>
+<div class="modal auth-modal">
+  <button class="modal__close" onclick="window.__auth && window.__auth.closeModal()">✕</button>
+  <div class="auth-modal__logo">ReshamRachna</div>
+  <div class="auth-modal__sub">Your account</div>
+  <div id="auth-message" class="auth-message"></div>
+  <div class="auth-tabs">
+    <button class="auth-tab active" data-tab="login">Sign In</button>
+    <button class="auth-tab"        data-tab="register">Register</button>
+  </div>
+  <div class="auth-form active" id="form-login">
+    <div class="form-group" style="margin-bottom:14px"><label>Email</label><input id="l-email" type="email" placeholder="you@example.com"></div>
+    <div class="form-group" style="margin-bottom:6px"><label>Password</label><input id="l-pass" type="password" placeholder="••••••••"></div>
+    <div style="text-align:right;margin-bottom:18px"><button class="forgot-link" onclick="showForgotForm()">Forgot password?</button></div>
+    <button class="btn-gold" style="width:100%;padding:14px" id="btn-login"><span>Sign In →</span></button>
+  </div>
+  <!-- Forgot Password form -->
+  <div class="auth-form" id="form-forgot">
+    <p style="font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.7">Enter your email address and we'll send you a link to reset your password.</p>
+    <div class="form-group" style="margin-bottom:22px"><label>Email</label><input id="fp-email" type="email" placeholder="you@example.com"></div>
+    <button class="btn-gold" style="width:100%;padding:14px" id="btn-forgot"><span>Send Reset Link →</span></button>
+    <button class="forgot-link" style="margin-top:14px;display:block;text-align:center" onclick="hideForgotForm()">← Back to Sign In</button>
+  </div>
+    <!-- Email Verification form -->
+  <div class="auth-form" id="form-verify">
+    <div style="text-align:center;margin-bottom:18px">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:10px"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <p style="font-size:13px;color:var(--text2);line-height:1.7">We've sent a 6-digit code to your email.<br>Enter it below to verify your account.</p>
+    </div>
+    <div class="form-group" style="margin-bottom:22px">
+      <label>Verification Code</label>
+      <input id="vc-code" type="text" placeholder="Enter 6-digit code" maxlength="6" style="letter-spacing:.3em;font-size:18px;text-align:center">
+    </div>
+    <button class="btn-gold" style="width:100%;padding:14px" id="btn-verify"><span>Verify Email →</span></button>
+    <div style="margin-top:12px;text-align:center">
+      <button class="forgot-link" id="btn-resend">Didn't receive it? Resend code</button>
+    </div>
+  </div>
+  <div class="auth-form" id="form-register">
+    <div class="form-group" style="margin-bottom:14px"><label>Full Name</label><input id="r-name" type="text" placeholder="Your Name"></div>
+    <div class="form-group" style="margin-bottom:14px"><label>Email</label><input id="r-email" type="email" placeholder="you@example.com"></div>
+    <div class="form-group" style="margin-bottom:22px"><label>Password</label><input id="r-pass" type="password" placeholder="Min 6 characters"></div>
+    <button class="btn-gold" style="width:100%;padding:14px" id="btn-register"><span>Create Account →</span></button>
+  </div>
+  <div class="auth-form" id="form-user">
+    <div style="text-align:center;padding:10px 0 20px">
+      <div class="auth-user-avatar" id="auth-user-avatar">?</div>
+      <div style="font-family:var(--fd);font-size:20px;margin-bottom:3px;color:var(--text)" id="user-display-name">—</div>
+      <div style="font-size:11px;color:var(--muted);letter-spacing:.12em;margin-bottom:8px" id="user-display-email">—</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn-gold" style="width:100%;padding:12px" id="btn-my-orders" onclick="openMyOrders()"><span>My Orders</span></button>
+      <button class="btn-outline" style="width:100%;padding:12px" onclick="openTrackOrder()">Track Order</button>
+      <div style="height:1px;background:rgba(212,168,83,0.1);margin:4px 0"></div>
+      <button class="btn-outline" style="width:100%;padding:12px" id="btn-logout">Sign Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ PAYMENT ════ -->
+<div class="payment-overlay" id="payment-overlay">
+  <div class="payment-box">
+    <div class="payment-box__head">
+      <h3 class="payment-box__title">Checkout</h3>
+      <button class="icon-btn" id="close-payment">✕</button>
+    </div>
+    <div class="pay-steps">
+      <div class="pay-step"><div class="pay-step__dot active" id="step-dot-1">1</div><div class="pay-step__name active" id="step-name-1">Delivery</div></div>
+      <div class="pay-step"><div class="pay-step__dot"        id="step-dot-2">2</div><div class="pay-step__name"        id="step-name-2">Payment</div></div>
+      <div class="pay-step"><div class="pay-step__dot"        id="step-dot-3">3</div><div class="pay-step__name"        id="step-name-3">Review</div></div>
+    </div>
+    <div class="payment-body">
+      <div class="pay-page active" data-step="1"><p style="font-size:10px;color:var(--muted);margin-bottom:14px;text-align:right"><span style="color:var(--err)">*</span> Required fields</p>
+        <div class="form-grid">
+          <div class="form-group"><label>First Name <span style="color:var(--err);margin-left:2px">*</span></label><input id="d-firstname" placeholder="Priya" required><span class="form-error" id="err-firstname">First name is required</span></div>
+          <div class="form-group"><label>Last Name <span style="color:var(--err);margin-left:2px">*</span></label><input  id="d-lastname" placeholder="Sharma" required><span class="form-error" id="err-lastname">Last name is required</span></div>
+        </div>
+        <div class="form-grid full"><div class="form-group"><label>Email <span style="color:var(--err);margin-left:2px">*</span></label><input id="d-email" type="email" placeholder="you@example.com" required><span class="form-error" id="err-email">Enter a valid email address</span></div></div>
+        <div class="form-grid">
+          <div class="form-group"><label>Phone <span style="color:var(--err);margin-left:2px">*</span></label><input id="d-phone" placeholder="+91 98765 43210" required><span class="form-error" id="err-phone">Enter a 10-digit phone number</span></div>
+          <div class="form-group"><label>PIN Code <span style="color:var(--err);margin-left:2px">*</span></label><input id="d-pin" placeholder="452001" maxlength="6" required pattern="[0-9]{6}"><span class="form-error" id="err-pin">Enter a valid 6-digit PIN code</span></div>
+        </div>
+        <div class="form-grid full"><div class="form-group"><label>Address <span style="color:var(--err);margin-left:2px">*</span></label><input id="d-address" placeholder="House No, Street, Area" required><span class="form-error" id="err-address">Enter your full address</span></div></div>
+        <div class="form-grid">
+          <div class="form-group"><label>City <span style="color:var(--err);margin-left:2px">*</span></label><input id="d-city" placeholder="Indore" required><span class="form-error" id="err-city">City is required</span></div>
+          <div class="form-group"><label>State</label>
+            <select id="d-state">
+              <option value="">Select State</option>
+              <option>Madhya Pradesh</option><option>Maharashtra</option><option>Delhi</option>
+              <option>Karnataka</option><option>Tamil Nadu</option><option>Gujarat</option>
+              <option>Rajasthan</option><option>Uttar Pradesh</option><option>West Bengal</option>
+              <option>Punjab</option><option>Haryana</option><option>Bihar</option><option>Other</option>
+            </select>
+            <span class="form-error" id="err-state">Please select your state</span>
+          </div>
+        </div>
+        <div class="pay-nav"><button class="btn-gold" id="btn-to-payment"><span>Continue →</span></button></div>
+      </div>
+      <div class="pay-page" data-step="2">
+        <div style="font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">Payment Method</div>
+        <div class="pay-methods">
+          <div class="pay-method active" data-method="razorpay"><div class="pay-method__icon">💳</div><div class="pay-method__name">Online Pay</div></div>
+          <div class="pay-method"        data-method="cod">      <div class="pay-method__icon">💵</div><div class="pay-method__name">Cash on Delivery</div></div>
+        </div>
+        <div class="pay-info-box" id="razorpay-info">
+          <div class="pay-info-box__title">💳 Pay via Razorpay</div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px">
+            <span style="background:var(--surface3);padding:4px 12px;font-size:10.5px;color:var(--muted)">💳 Cards</span>
+            <span style="background:var(--surface3);padding:4px 12px;font-size:10.5px;color:var(--muted)">📱 UPI</span>
+            <span style="background:var(--surface3);padding:4px 12px;font-size:10.5px;color:var(--muted)">🏦 Net Banking</span>
+            <span style="background:var(--surface3);padding:4px 12px;font-size:10.5px;color:var(--muted)">👝 Wallets</span>
+          </div>
+          <p style="font-size:12px;color:var(--muted);line-height:1.7">Secure encrypted payment. Card details never stored on our servers.</p>
+        </div>
+        <div class="pay-info-box" id="cod-info" style="display:none">
+          <div class="pay-info-box__title">💵 Cash on Delivery</div>
+          <p style="font-size:12px;color:var(--muted);line-height:1.8">Pay cash when your order arrives. ₹49 convenience fee for orders under ₹1,000.</p>
+        </div>
+        <div class="pay-nav">
+          <button class="btn-outline" id="btn-back-to-delivery">← Back</button>
+          <button class="btn-gold"    id="btn-to-review"><span>Review Order →</span></button>
+        </div>
+      </div>
+      <div class="pay-page" data-step="3">
+        <div class="order-review">
+          <div class="order-review__title">Order Summary</div>
+          <div id="review-items"></div>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(212,168,83,.07)">
+            <div class="review-line" style="font-size:12px;color:var(--muted)"><span>Subtotal</span><span id="review-subtotal"></span></div>
+            <div class="review-line" style="font-size:12px;color:var(--muted)"><span>GST (5%)</span><span id="review-tax"></span></div>
+            <div class="review-line" style="font-size:12px;color:var(--muted)"><span>Shipping</span><span id="review-ship"></span></div>
+          </div>
+          <div class="review-total"><span>Total</span><span id="review-total"></span></div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid rgba(212,168,83,.07);padding:14px;margin-bottom:12px">
+          <div style="font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Delivering To</div>
+          <div id="review-address" style="font-size:12.5px;color:var(--text2);line-height:1.8"></div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid rgba(212,168,83,.07);padding:12px 14px;margin-bottom:18px;font-size:12px;color:var(--muted)">
+          <span style="font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-right:10px">Payment</span>
+          <span id="review-pay-method"></span>
+        </div>
+        <div class="pay-nav">
+          <button class="btn-outline" id="btn-back-to-payment">← Back</button>
+          <button class="btn-gold"    id="place-order-btn"><span>Place Order ✦</span></button>
+        </div>
+      </div>
+      <div class="pay-page" id="pay-success" data-step="success">
+        <div class="success-screen">
+          <div class="success-screen__icon">✅</div>
+          <h3 class="success-screen__title">Order Confirmed!</h3>
+          <p class="success-screen__text">Thank you for shopping with ReshamRachna. Your beautiful outfit will be dispatched shortly.</p>
+          <div class="order-id-display" id="order-id-display"></div>
+          <div style="font-size:20px;color:var(--gold);font-family:var(--fd);margin-top:4px" id="order-total-display"></div>
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;justify-content:center">
+            <button class="btn-gold" id="btn-download-invoice">
+              <span>⬇ Download Invoice</span>
+            </button>
+            <button class="btn-outline" id="btn-finish-order">Continue Shopping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="toast-icon"></span><span id="toast-message"></span></div>
+
+<!-- ════ SCRIPTS ════ -->
+<script type="module" src="js/main.js"></script>
+<script>
+/* ReshamRachna — Page Scripts */
+
+/* ── Nav scroll ── */
+(function() {
+  const nav = document.getElementById('mainNav');
+  if (!nav) return;
+
+  function isMobile() { return window.innerWidth < 900; }
+
+  function updateNav() {
+    const scrolled = window.scrollY > 60;
+    nav.classList.toggle('scrolled', scrolled);
+    if (isMobile()) {
+      nav.classList.toggle('nav--hidden', window.scrollY < 100);
+    } else {
+      nav.classList.remove('nav--hidden');
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateNav);
+  } else {
+    updateNav();
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  window.addEventListener('resize', updateNav);
+})();
+
+/* ── Category helper — calls shop module via global exposed in main.js ── */
+function goCat(cat) {
+  // __shop is exposed globally by shop.js via window.__shop
+  if (window.__shop) {
+    window.__shop.setCategory(cat);
+  }
+  document.getElementById('shop-section')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* doSubscribe and showPageToast are defined earlier in this script */
+
+/* ── Slideshow ── */
+let curSlide = 0;
+const SLIDES = 3;
+let selectedStars = 0;  // for review modal star rating
+let slideTimer;
+
+function goSlide(n) {
+  const all  = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.sdot');
+  all[curSlide].classList.remove('active');
+  curSlide = ((n % SLIDES) + SLIDES) % SLIDES;
+  all[curSlide].classList.add('active');
+  dots.forEach((d, i) => d.classList.toggle('on', i === curSlide));
+}
+
+function moveSlide(dir) {
+  clearInterval(slideTimer);
+  goSlide(curSlide + dir);
+  startTimer();
+}
+
+function startTimer() {
+  slideTimer = setInterval(() => goSlide(curSlide + 1), 5000);
+}
+
+/* ── Hero emoji cycle — label changes too ── */
+/* ── HERO CARD — rotates through real products ── */
+const HERO_COLLECTIONS = [
+  { cat:'sakhi',    label:'Sakhi Collection',    emoji:'🥻', subtitle:'Handwoven Sarees' },
+  { cat:'sundari',  label:'Sundari Collection',  emoji:'👘', subtitle:'Bridal Lehengas' },
+  { cat:'priya',    label:'Priya Collection',    emoji:'👗', subtitle:'Designer Suits' },
+  { cat:'masakali', label:'Masakali Collection', emoji:'🧕', subtitle:'Festive Kurtis' },
+  { cat:'fanna',    label:'Fanna Collection',    emoji:'🧣', subtitle:'Silk Dupattas' },
+  { cat:'geet',     label:'Geet Collection',     emoji:'👜', subtitle:'Ethnic Accessories' },
+  { cat:'geet2',    label:'Geet 2.0 Collection', emoji:'✨', subtitle:'Premium Edition' },
+];
+let _heroProducts = [];
+let _heroIdx = 0;
+let _heroTimer = null;
+
+async function initHeroCard() {
+  // Fetch a few products to show in the rotating card
+  try {
+    const res  = await fetch('/api/products?limit=7&sort=createdAt&order=desc');
+    const data = await res.json();
+    if (data.success && data.products.length) {
+      _heroProducts = data.products;
+      showHeroCard(0);
+      // Animate the SVG ring
+      const ring = document.getElementById('hero-ring-path');
+      if (ring) {
+        ring.style.transition = 'stroke-dashoffset 1.8s ease .4s';
+        ring.style.strokeDashoffset = '0';
+      }
+    }
+  } catch(_) {
+    showHeroCardFallback(0);
+  }
+  _heroTimer = setInterval(rotateHeroCard, 4000);
+}
+
+function showHeroCard(idx) {
+  const p = _heroProducts[idx];
+  if (!p) { showHeroCardFallback(idx % HERO_COLLECTIONS.length); return; }
+
+  const col    = HERO_COLLECTIONS.find(c => c.cat === p.category) || HERO_COLLECTIONS[idx % HERO_COLLECTIONS.length];
+  const imgEl  = document.getElementById('hero-prod-img');
+  const fbEl   = document.getElementById('hero-fallback');
+  const colEl  = document.getElementById('hero-card-collection');
+  const nameEl = document.getElementById('hero-card-name');
+  const priceEl= document.getElementById('hero-card-price');
+
+  if (!colEl) return;
+
+  // Fade out
+  const card = document.getElementById('hero-card-main');
+  if (card) card.style.opacity = '0.3';
+
+  setTimeout(() => {
+    // Update content
+    if (imgEl) {
+      imgEl.src = `/api/products/${p._id}/thumbnail`;
+      imgEl.style.display = 'block';
+      if (fbEl) fbEl.style.display = 'none';
+    }
+    if (colEl)   colEl.textContent  = col.label;
+    if (nameEl)  nameEl.textContent = p.name;
+    if (priceEl) priceEl.textContent = '₹' + p.price.toLocaleString('en-IN');
+    if (card)    card.style.opacity = '1';
+  }, 300);
+}
+
+function showHeroCardFallback(idx) {
+  const col    = HERO_COLLECTIONS[idx % HERO_COLLECTIONS.length];
+  const imgEl  = document.getElementById('hero-prod-img');
+  const fbEl   = document.getElementById('hero-fallback');
+  const colEl  = document.getElementById('hero-card-collection');
+  const nameEl = document.getElementById('hero-card-name');
+  const priceEl= document.getElementById('hero-card-price');
+
+  if (!colEl) return;
+  if (imgEl) imgEl.style.display = 'none';
+  if (fbEl)  { fbEl.style.display = 'flex'; fbEl.textContent = col.emoji; }
+  if (colEl)   colEl.textContent  = col.label;
+  if (nameEl)  nameEl.textContent = col.subtitle;
+  if (priceEl) priceEl.textContent = '';
+}
+
+function rotateHeroCard() {
+  _heroIdx = (_heroIdx + 1) % Math.max(_heroProducts.length, HERO_COLLECTIONS.length);
+  if (_heroProducts.length) {
+    showHeroCard(_heroIdx % _heroProducts.length);
+  } else {
+    showHeroCardFallback(_heroIdx);
+  }
+}
+
+/* ── TESTIMONIAL SLIDER ── */
+let tCurr = 0, tVisible = 3, tAutoTimer;
+const AVATARS = ['#B8862A','#1e3a6e','#1e5a3a','#6e1e3a','#3a1e6e','#5a3a1e','#1e4a5a','#4a1e5a'];
+const AVATAR_COLORS = ['#06050A','#fff','#fff','#fff','#fff','#fff','#fff','#fff'];
+
+function getVisibleCount() {
+  return window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 1 : 3;
+}
+
+function renderTestiDots(total) {
+  const dotsEl = document.getElementById('tslider-dots');
+  if (!dotsEl) return;
+  const pages = Math.ceil(total / getVisibleCount());
+  dotsEl.innerHTML = Array.from({ length: pages }, (_, i) =>
+    `<div class="tdot ${i === 0 ? 'on' : ''}" onclick="goTesti(${i * getVisibleCount()})"></div>`
+  ).join('');
+}
+
+function updateTestiDots() {
+  const vis   = getVisibleCount();
+  const pages = Math.ceil(document.querySelectorAll('.tcard').length / vis);
+  const page  = Math.floor(tCurr / vis);
+  document.querySelectorAll('.tdot').forEach((d, i) => d.classList.toggle('on', i === page));
+}
+
+function goTesti(idx) {
+  const cards  = document.querySelectorAll('.tcard');
+  const track  = document.getElementById('tslider-track');
+  const vis    = getVisibleCount();
+  const max    = Math.max(0, cards.length - vis);
+  tCurr = Math.max(0, Math.min(idx, max));
+  const cardW  = cards[0]?.offsetWidth || 0;
+  const gap    = 22;
+  track.style.transform = `translateX(-${tCurr * (cardW + gap)}px)`;
+  updateTestiDots();
+}
+
+function moveTesti(dir) {
+  clearInterval(tAutoTimer);
+  const vis = getVisibleCount();
+  goTesti(tCurr + dir * vis);
+  startTestiAuto();
+}
+
+function startTestiAuto() {
+  tAutoTimer = setInterval(() => {
+    const cards = document.querySelectorAll('.tcard');
+    const vis   = getVisibleCount();
+    const next  = tCurr + vis;
+    goTesti(next >= cards.length ? 0 : next);
+  }, 4500);
+}
+
+/* Fetch dynamic reviews from API and inject into slider */
+async function loadDynamicReviews() {
+  try {
+    const res  = await fetch(window.location.origin + '/api/reviews/featured');
+    const data = await res.json();
+    const track = document.getElementById('tslider-track');
+    if (!track) return;
+
+    if (!data.success || !data.reviews.length) {
+      track.innerHTML = `<div class="testi-empty">
+        <div class="testi-empty__icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.3"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <p class="testi-empty__text">No reviews yet — be the first to share your experience!</p>
+      </div>`;
+      return;
+    }
+
+    // Replace loading state with real reviews
+    const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+    track.innerHTML = data.reviews.map((r, i) => {
+      const initials = r.name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+      const bg = AVATARS[i % AVATARS.length];
+      const color = AVATAR_COLORS[i % AVATAR_COLORS.length];
+      return `
+      <div class="tcard">
+        <div class="tquote">"</div>
+        <p class="ttext">${r.comment}</p>
+        <div class="tauthor">
+          <div class="tavatar tavatar--initials" style="background:${bg};color:${color};font-size:13px;font-weight:600;letter-spacing:.04em">${initials}</div>
+          <div>
+            <div class="tname">${r.name}</div>
+            <div class="tloc">${r.productName ? r.productName : 'Verified Customer'}</div>
+          </div>
+        </div>
+        <div class="trating">${stars(r.rating)}</div>
+      </div>`;
+    }).join('');
+
+    renderTestiDots(data.reviews.length);
+    goTesti(0);
+  } catch (_) {
+    const track = document.getElementById('tslider-track');
+    if (track) track.innerHTML = `<div class="testi-empty">
+      <div class="testi-empty__icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.3"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <p class="testi-empty__text">No reviews yet — be the first to share your experience!</p>
+    </div>`;
+  }
+}
+
+/* ── REVIEW MODAL ── */
+function openWriteReviewModal() {
+  // Must be logged in
+  if (!window.__auth || !window.__auth.isLoggedIn()) {
+    showPageToast('Please sign in to write a review', '🔒');
+    setTimeout(() => { if (window.__auth) window.__auth.openModal('login'); }, 400);
+    return;
+  }
+
+  const backdrop = document.getElementById('review-backdrop');
+  const modal    = document.getElementById('review-modal');
+  if (!backdrop || !modal) return;
+
+  backdrop.classList.add('open');
+  modal.classList.add('open');
+  document.body.classList.add('locked');
+  document.getElementById('rv-msg').style.display = 'none';
+
+  // Pre-fill name from auth
+  const user = window.__auth.getUser ? window.__auth.getUser() : null;
+  if (user && user.name) {
+    document.getElementById('rv-name').value = user.name;
+  }
+
+  // Load products into dropdown
+  loadProductsForReview();
+}
+
+function closeReviewModal() {
+  document.getElementById('review-backdrop')?.classList.remove('open');
+  document.getElementById('review-modal')?.classList.remove('open');
+  document.body.classList.remove('locked');
+}
+
+/* ── SUBSCRIBE — direct fetch, no import() needed ── */
+async function doSubscribe() {
+  const emailEl = document.getElementById('newsletter-email');
+  const btnEl   = document.getElementById('nl-subscribe-btn');
+  if (!emailEl) return;
+
+  const email = emailEl.value.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showPageToast('Please enter a valid email address', '⚠️');
+    return;
+  }
+
+  if (btnEl) { btnEl.textContent = 'Subscribing…'; btnEl.disabled = true; }
+
+  try {
+    const res  = await fetch(window.location.origin + '/api/reviews/subscribe', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ email }),
+    });
+    const data = await res.json();
+    emailEl.value = '';
+    showPageToast(data.message || 'Subscribed! Thank you 🎉', data.success ? '✦' : '⚠️');
+  } catch(err) {
+    showPageToast('Could not subscribe — is the server running?', '❌');
+  } finally {
+    if (btnEl) { btnEl.textContent = 'Subscribe'; btnEl.disabled = false; }
+  }
+}
+
+/* Simple toast that doesn't need ES module import */
+function showPageToast(msg, icon) {
+  const t  = document.getElementById('toast');
+  const ti = document.getElementById('toast-icon');
+  const tm = document.getElementById('toast-message');
+  if (!t) return;
+  ti.textContent = icon || '';
+  tm.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function initStarPicker() {
+  document.querySelectorAll('.star-pick').forEach(star => {
+    star.addEventListener('mouseenter', () => {
+      const val = +star.dataset.val;
+      document.querySelectorAll('.star-pick').forEach((s, i) =>
+        s.classList.toggle('active', i < val)
+      );
+    });
+    star.addEventListener('mouseleave', () => {
+      document.querySelectorAll('.star-pick').forEach((s, i) =>
+        s.classList.toggle('active', i < selectedStars)
+      );
+    });
+    star.addEventListener('click', () => {
+      selectedStars = +star.dataset.val;
+      const labels = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+      document.getElementById('star-label').textContent = labels[selectedStars] || 'Click to rate';
+    });
+  });
+}
+
+/* Load products into review dropdown */
+async function loadProductsForReview() {
+  const sel = document.getElementById('rv-product-select');
+  if (!sel) return;
+  sel.innerHTML = '<option value="">Loading…</option>';
+  try {
+    const res  = await fetch(window.location.origin + '/api/products?limit=100&sort=name&order=asc');
+    const data = await res.json();
+    if (data.success && data.products.length) {
+      sel.innerHTML = '<option value="">Select a product…</option>' +
+        data.products.map(p => `<option value="${p._id}">${p.name}</option>`).join('');
+    } else {
+      sel.innerHTML = '<option value="">No products available</option>';
+    }
+  } catch(_) {
+    sel.innerHTML = '<option value="">Could not load products</option>';
+  }
+}
+
+async function submitReview() {
+  const name      = document.getElementById('rv-name')?.value.trim();
+  const comment   = document.getElementById('rv-comment')?.value.trim();
+  const productId = document.getElementById('rv-product-select')?.value;
+  const msgEl     = document.getElementById('rv-msg');
+  const btn       = document.getElementById('rv-submit-btn');
+
+  // Validate
+  if (!selectedStars || !name || !comment || !productId) {
+    msgEl.textContent   = '⚠️ Please select a product, rating, name and write your review.';
+    msgEl.style.cssText = 'display:block;color:var(--err);background:rgba(224,92,92,.08);border:1px solid rgba(224,92,92,.2);padding:10px';
+    return;
+  }
+
+  const btnSpan = btn?.querySelector('span');
+  if (btnSpan) btnSpan.textContent = 'Submitting…';
+  if (btn) btn.disabled = true;
+
+  try {
+    // Get auth token
+    const token = localStorage.getItem('luxe_token') || '';
+
+    const res  = await fetch(`${window.location.origin}/api/products/${productId}/reviews`, {
+      method:  'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
+      },
+      body: JSON.stringify({ rating: selectedStars, comment }),
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      // Get product name for display
+      const sel  = document.getElementById('rv-product-select');
+      const pName = sel?.options[sel.selectedIndex]?.text || 'Verified Customer';
+
+      // Inject into slider immediately
+      const track = document.getElementById('tslider-track');
+      if (track) {
+        const stars   = '★'.repeat(selectedStars) + '☆'.repeat(5 - selectedStars);
+        const initials = name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+        const newCard = document.createElement('div');
+        newCard.className = 'tcard';
+        newCard.innerHTML = `
+          <div class="tquote">"</div>
+          <p class="ttext">${comment}</p>
+          <div class="tauthor">
+            <div class="tavatar tavatar--initials" style="background:linear-gradient(135deg,#B8862A,#D4A853);color:#06050A;font-size:13px;font-weight:600;letter-spacing:.04em">${initials}</div>
+            <div>
+              <div class="tname">${name}</div>
+              <div class="tloc">${pName}</div>
+            </div>
+          </div>
+          <div class="trating">${stars}</div>`;
+        track.prepend(newCard);
+        renderTestiDots(document.querySelectorAll('.tcard').length);
+        goTesti(0);
+      }
+
+      msgEl.textContent   = '✅ Thank you! Your review has been published.';
+      msgEl.style.cssText = 'display:block;color:var(--green);background:rgba(82,196,138,.08);border:1px solid rgba(82,196,138,.2);padding:10px';
+
+      // Reset and close
+      setTimeout(() => {
+        document.getElementById('rv-name').value    = '';
+        document.getElementById('rv-comment').value = '';
+        document.getElementById('rv-product-select').value = '';
+        selectedStars = 0;
+        document.querySelectorAll('.star-pick').forEach(s => s.classList.remove('active'));
+        document.getElementById('star-label').textContent = 'Click to rate';
+        msgEl.style.display = 'none';
+        closeReviewModal();
+        showPageToast('Review published! Thank you 🙏', '✦');
+      }, 1600);
+
+    } else {
+      msgEl.textContent   = '❌ ' + (data.message || 'Could not submit review. Please try again.');
+      msgEl.style.cssText = 'display:block;color:var(--err);background:rgba(224,92,92,.08);border:1px solid rgba(224,92,92,.2);padding:10px';
+    }
+  } catch(err) {
+    msgEl.textContent   = '❌ Network error. Please check your connection.';
+    msgEl.style.cssText = 'display:block;color:var(--err);background:rgba(224,92,92,.08);border:1px solid rgba(224,92,92,.2);padding:10px';
+  } finally {
+    if (btnSpan) btnSpan.textContent = 'Submit Review →';
+    if (btn) btn.disabled = false;
+  }
+}
+
+function initReveal() {
+  // Only observe STATIC elements present at DOMContentLoaded
+  // Dynamic elements (cat-cards, product-cards) handle their own visibility
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity    = '1';
+        e.target.style.transform  = 'translateY(0)';
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  const staticItems = document.querySelectorAll(
+    '.feat-item, .tcard, .aval, .cblock, .about-img-box, .about-text'
+  );
+  staticItems.forEach((el, i) => {
+    el.style.opacity    = '0';
+    el.style.transform  = 'translateY(20px)';
+    el.style.transition = `opacity 0.6s ease ${i * 0.05}s, transform 0.6s ease ${i * 0.05}s`;
+    obs.observe(el);
+  });
+}
+
+/* ── Boot ── */
+document.addEventListener('DOMContentLoaded', () => {
+  // Banner slideshow
+  startTimer();
+
+  // Hero card rotation (shows real products)
+  initHeroCard();
+
+  // Scroll reveal
+  initReveal();
+
+  // ── Testimonial slider ──
+  document.getElementById('tprev')?.addEventListener('click', () => moveTesti(-1));
+  document.getElementById('tnext')?.addEventListener('click', () => moveTesti(1));
+  renderTestiDots(document.querySelectorAll('.tcard').length);
+  goTesti(0);
+  startTestiAuto();
+  loadDynamicReviews();
+
+  // ── Star picker ──
+  initStarPicker();
+
+  // ── Review modal ──
+  document.getElementById('review-modal-close')?.addEventListener('click', closeReviewModal);
+  document.getElementById('review-backdrop')?.addEventListener('click',    closeReviewModal);
+  document.getElementById('rv-submit-btn')?.addEventListener('click',      submitReview);
+
+  // ── Theme toggle — default LIGHT, user can switch to dark ──
+  updateThemeUI();
+
+  // ── Hamburger menu ──
+  const hamburger    = document.getElementById('hamburger');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  hamburger?.addEventListener('click', () => {
+    const open = mobileDrawer.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    document.body.classList.toggle('locked', open);
+  });
+  // ── Resize: recalc slider ──
+  window.addEventListener('resize', () => {
+    renderTestiDots(document.querySelectorAll('.tcard').length);
+    goTesti(0);
+  });
+
+  // ── ESC key closes review modal ──
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeReviewModal();
+  });
+});
+</script>
+
+<!-- ════ FORGOT PASSWORD ════ -->
+<script>
+function showForgotForm() {
+  document.getElementById('form-login').classList.remove('active');
+  document.getElementById('form-forgot').classList.add('active');
+  document.querySelectorAll('.auth-tabs').forEach(t => t.style.display = 'none');
+}
+function hideForgotForm() {
+  document.getElementById('form-forgot').classList.remove('active');
+  document.getElementById('form-login').classList.add('active');
+  document.querySelectorAll('.auth-tabs').forEach(t => t.style.display = '');
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('btn-forgot')?.addEventListener('click', async () => {
+    const email = document.getElementById('fp-email').value.trim();
+    const btn   = document.getElementById('btn-forgot');
+    if (!email) { showToast('Please enter your email', '⚠️'); return; }
+    btn.disabled = true;
+    btn.querySelector('span').textContent = 'Sending…';
+    const res = await fetch('/api/auth/forgot-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    }).then(r => r.json()).catch(() => ({ success: false }));
+    btn.disabled = false;
+    btn.querySelector('span').textContent = 'Send Reset Link →';
+    if (res.success) {
+      showToast('Reset link sent — check your email', '✅');
+      hideForgotForm();
+    } else {
+      showToast(res.message || 'Could not send reset link', '❌');
+    }
+  });
+});
+</script>
+
+<!-- ════ MY ORDERS MODAL ════ -->
+<script>
+async function openMyOrders() {
+  window.__auth&&window.__auth.closeModal();
+  const overlay = document.getElementById('mo-overlay');
+  overlay.classList.add('open');
+  document.body.classList.add('locked');
+
+  document.getElementById('mo-loading').style.display = 'block';
+  document.getElementById('mo-empty').style.display   = 'none';
+  document.getElementById('mo-list').style.display    = 'none';
+
+  try {
+    const token = localStorage.getItem('luxe_token');
+    const data  = await fetch('/api/orders/my', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    }).then(r => r.json());
+
+    document.getElementById('mo-loading').style.display = 'none';
+
+    if (!data.success || !data.orders?.length) {
+      document.getElementById('mo-empty').style.display = 'block'; return;
+    }
+
+    const STATUS_COLOR = { placed:'#D4A853', confirmed:'#4AADA8', processing:'#D4A853', shipped:'#52C48A', delivered:'#52C48A', cancelled:'#C4627A' };
+
+    document.getElementById('mo-list').innerHTML = data.orders.map(o => `
+      <div class="mo-card">
+        <div class="mo-card-top">
+          <div>
+            <div class="mo-order-id">${o.orderId}</div>
+            <div class="mo-order-date">${new Date(o.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>
+          </div>
+          <div style="text-align:right">
+            <div class="mo-order-total">₹${o.total?.toLocaleString('en-IN')}</div>
+            <div class="mo-status-pill" style="background:${STATUS_COLOR[o.status]}22;color:${STATUS_COLOR[o.status]};border:1px solid ${STATUS_COLOR[o.status]}44">${o.status}</div>
+          </div>
+        </div>
+        <div class="mo-items-list">
+          ${o.items.map(i => `<div class="mo-item-row"><span>${i.name}${i.size ? ` <em>(${i.size})</em>` : ''}</span><span>×${i.qty} &nbsp; ₹${(i.price*i.qty).toLocaleString('en-IN')}</span></div>`).join('')}
+        </div>
+        <button class="mo-track-btn" onclick="closeMoModal();document.getElementById('ot-input').value='${o.orderId}';openTrackOrder();setTimeout(trackOrder,300)">Track This Order →</button>
+      </div>`).join('');
+
+    document.getElementById('mo-list').style.display = 'block';
+  } catch(e) {
+    document.getElementById('mo-loading').style.display = 'none';
+    document.getElementById('mo-empty').style.display   = 'block';
+  }
+}
+function closeMoModal() {
+  document.getElementById('mo-overlay').classList.remove('open');
+  document.body.classList.remove('locked');
+}
+</script>
+
+<!-- ════ FORGOT PASSWORD ════ -->
+<script>
+function openSizeChart() {
+  document.getElementById('sc-overlay').classList.add('open');
+  document.body.classList.add('locked');
+}
+function closeSizeChart() {
+  document.getElementById('sc-overlay').classList.remove('open');
+  document.body.classList.remove('locked');
+}
+function switchSizeTab(tab, btn) {
+  document.querySelectorAll('.sc-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sc-women').style.display   = tab === 'women'   ? 'block' : 'none';
+  document.getElementById('sc-dupatta').style.display = tab === 'dupatta' ? 'block' : 'none';
+}
+</script>
+
+<!-- ════ ORDER TRACKING ════ -->
+<script>
+function openTrackOrder() {
+  // Close auth modal if open
+  window.__auth&&window.__auth.closeModal();
+  document.getElementById('ot-overlay').classList.add('open');
+  document.body.classList.add('locked');
+  document.getElementById('ot-result').style.display  = 'none';
+  document.getElementById('ot-error').style.display   = 'none';
+  document.getElementById('ot-loading').style.display = 'none';
+  document.getElementById('ot-input').value = '';
+  setTimeout(() => document.getElementById('ot-input').focus(), 300);
+}
+function closeTrackOrder() {
+  document.getElementById('ot-overlay').classList.remove('open');
+  document.body.classList.remove('locked');
+}
+
+// Allow Enter key in input
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('ot-input')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') trackOrder();
+  });
+});
+
+async function trackOrder() {
+  const orderId = document.getElementById('ot-input').value.trim().toUpperCase();
+  if (!orderId) return;
+
+  const resultEl  = document.getElementById('ot-result');
+  const errorEl   = document.getElementById('ot-error');
+  const loadingEl = document.getElementById('ot-loading');
+
+  resultEl.style.display  = 'none';
+  errorEl.style.display   = 'none';
+  loadingEl.style.display = 'block';
+
+  try {
+    const res  = await fetch(`/api/orders/track/${orderId}`);
+    const data = await res.json();
+    loadingEl.style.display = 'none';
+
+    if (!data.success) {
+      errorEl.style.display = 'block'; return;
+    }
+
+    const o = data.order;
+    document.getElementById('ot-id').textContent      = o.orderId;
+    document.getElementById('ot-date').textContent    = new Date(o.createdAt).toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' });
+    document.getElementById('ot-total').textContent   = '₹' + o.total?.toLocaleString('en-IN');
+    document.getElementById('ot-payment').textContent = o.payment?.method === 'cod' ? 'Cash on Delivery' : 'Online Payment';
+
+    // Progress steps
+    const STEPS = ['placed','confirmed','processing','shipped','delivered'];
+    const LABELS = { placed:'Order Placed', confirmed:'Confirmed', processing:'Processing', shipped:'Shipped', delivered:'Delivered' };
+    const curr = STEPS.indexOf(o.status);
+    document.getElementById('ot-steps').innerHTML = STEPS.map((s, i) => `
+      <div class="ot-step ${i <= curr ? 'done' : ''} ${i === curr ? 'active' : ''}">
+        <div class="ot-step-dot">
+          ${i < curr ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : i === curr ? '●' : ''}
+        </div>
+        <div class="ot-step-line ${i < STEPS.length - 1 ? '' : 'last'}"></div>
+        <div class="ot-step-label">${LABELS[s]}</div>
+      </div>`).join('');
+
+    // Items
+    document.getElementById('ot-items').innerHTML = o.items?.map(item => `
+      <div class="ot-item">
+        <div class="ot-item-info">
+          <div class="ot-item-name">${item.name}</div>
+          ${item.size ? `<div class="ot-item-size">Size: ${item.size}</div>` : ''}
+        </div>
+        <div class="ot-item-qty">×${item.qty}</div>
+        <div class="ot-item-price">₹${(item.price * item.qty).toLocaleString('en-IN')}</div>
+      </div>`).join('') || '';
+
+    resultEl.style.display = 'block';
+  } catch(e) {
+    loadingEl.style.display = 'none';
+    errorEl.style.display   = 'block';
+  }
+}
+</script>
+
+<!-- ════ THEME + NAV FUNCTIONS ════ -->
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.classList.contains('dark');
+  html.classList.remove('dark', 'light');
+  if (isDark) {
+    html.classList.add('light');
+    localStorage.setItem('rr-theme', 'light');
+  } else {
+    html.classList.add('dark');
+    localStorage.setItem('rr-theme', 'dark');
+  }
+  updateThemeUI();
+}
+
+function updateThemeUI() {
+  const isDark = document.documentElement.classList.contains('dark');
+  const label = document.getElementById('mob-theme-label');
+  if (label) label.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+}
+
+function closeMobileDrawer() {
+  document.getElementById('mobileDrawer')?.classList.remove('open');
+  document.getElementById('hamburger')?.classList.remove('open');
+  document.body.classList.remove('locked');
+}
+
+
+function updateNavAvatar(user) {
+  const avatar  = document.getElementById('nav-avatar');
+  const signin  = document.getElementById('account-btn');
+  const mobAvatar = document.getElementById('mob-avatar');
+  const mobUser   = document.getElementById('mob-user-info');
+  const mobSignin = document.getElementById('mob-signin-btn');
+  const mobName   = document.getElementById('mob-username');
+
+  if (user) {
+    const initials = user.name
+      ? user.name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase()
+      : user.email[0].toUpperCase();
+    if (avatar)    { avatar.textContent = initials; avatar.style.display = 'flex'; }
+    if (signin)    signin.style.display = 'none';
+    if (mobAvatar) mobAvatar.textContent = initials;
+    if (mobUser)   mobUser.style.display = 'flex';
+    if (mobSignin) mobSignin.style.display = 'none';
+    if (mobName)   mobName.textContent = user.name?.split(' ')[0] || 'Account';
+  } else {
+    if (avatar)    avatar.style.display = 'none';
+    if (signin)    { signin.style.display = 'block'; }
+    if (mobUser)   mobUser.style.display = 'none';
+    if (mobSignin) mobSignin.style.display = 'block';
+  }
+}
+
+// Expose globally so auth.js can call it after login/logout
+window.__updateNavAvatar = updateNavAvatar;
+
+// Init on load — check if user already logged in
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const stored = localStorage.getItem('luxe_user');
+    if (stored) updateNavAvatar(JSON.parse(stored));
+    else updateNavAvatar(null);
+  } catch(_) { updateNavAvatar(null); }
+
+  // Handle return from product page — auto-open cart or auth
+  setTimeout(() => {
+    if (sessionStorage.getItem('open_cart') === '1') {
+      sessionStorage.removeItem('open_cart');
+      document.getElementById('cart-btn')?.click();
+    }
+    if (sessionStorage.getItem('open_auth') === '1') {
+      sessionStorage.removeItem('open_auth');
+      window.__auth?.openModal();
+    }
+  }, 800);
+});
+</script>
+
+<!-- ════ SPLASH HIDE LOGIC ════ -->
+<script>
+(function() {
+  const splash = document.getElementById('splash');
+  const minTime = new Promise(res => setTimeout(res, 2000));
+  const pageLoad = new Promise(res => {
+    if (document.readyState === 'complete') res();
+    else window.addEventListener('load', res);
+  });
+  Promise.all([minTime, pageLoad]).then(() => {
+    splash.classList.add('hide');
+  });
+})();
+</script>
+
+<!-- ════ MY ORDERS MODAL ════ -->
+<div class="mo-overlay" id="mo-overlay" onclick="closeMoModal()">
+  <div class="mo-modal" onclick="event.stopPropagation()">
+    <div class="mo-head">
+      <h3 class="mo-title">My Orders</h3>
+      <button class="icon-btn" onclick="closeMoModal()">✕</button>
+    </div>
+    <div id="mo-loading" class="ot-loading">Loading your orders…</div>
+    <div id="mo-empty"   style="display:none;text-align:center;padding:32px 0;color:var(--muted);font-size:14px">No orders yet. Start shopping!</div>
+    <div id="mo-list"    style="display:none"></div>
+  </div>
+</div>
+
+<!-- ════ SIZE CHART MODAL ════ -->
+<div class="sc-overlay" id="sc-overlay" onclick="closeSizeChart()">
+  <div class="sc-modal" onclick="event.stopPropagation()">
+    <div class="sc-head">
+      <h3 class="sc-title">Size Guide</h3>
+      <button class="icon-btn" onclick="closeSizeChart()">✕</button>
+    </div>
+    <p class="sc-note">All measurements are in centimetres. For best fit, measure over your undergarments.</p>
+    <div class="sc-tabs">
+      <button class="sc-tab active" onclick="switchSizeTab('women',this)">Women</button>
+      <button class="sc-tab" onclick="switchSizeTab('dupatta',this)">Dupatta / Saree</button>
+    </div>
+    <!-- Women sizes -->
+    <div class="sc-table-wrap" id="sc-women">
+      <table class="sc-table">
+        <thead>
+          <tr><th>Size</th><th>Chest</th><th>Waist</th><th>Hips</th><th>Shoulder</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>XS</td><td>76–80</td><td>60–64</td><td>82–86</td><td>36</td></tr>
+          <tr><td>S</td><td>80–84</td><td>64–68</td><td>86–90</td><td>37</td></tr>
+          <tr><td>M</td><td>84–88</td><td>68–72</td><td>90–94</td><td>38</td></tr>
+          <tr><td>L</td><td>88–93</td><td>72–77</td><td>94–99</td><td>39</td></tr>
+          <tr><td>XL</td><td>93–98</td><td>77–82</td><td>99–104</td><td>40</td></tr>
+          <tr><td>XXL</td><td>98–104</td><td>82–88</td><td>104–110</td><td>41</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Dupatta / Saree sizes -->
+    <div class="sc-table-wrap" id="sc-dupatta" style="display:none">
+      <table class="sc-table">
+        <thead>
+          <tr><th>Type</th><th>Length</th><th>Width</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dupatta</td><td>230–250 cm</td><td>90–100 cm</td><td>Standard dupatta</td></tr>
+          <tr><td>Lehenga Dupatta</td><td>240–260 cm</td><td>100–110 cm</td><td>Bridal / heavy</td></tr>
+          <tr><td>Saree</td><td>520–560 cm</td><td>110–120 cm</td><td>With running blouse</td></tr>
+          <tr><td>Saree Petticoat</td><td>38–44 inches</td><td>—</td><td>Waist adjustable</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sc-tip">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      If between sizes, we recommend sizing up for comfort.
+    </div>
+  </div>
+</div>
+
+<!-- ════ ORDER TRACKING MODAL ════ -->
+<div class="ot-overlay" id="ot-overlay" onclick="closeTrackOrder()">
+  <div class="ot-modal" onclick="event.stopPropagation()">
+    <div class="ot-head">
+      <h3 class="ot-title">Track Your Order</h3>
+      <button class="icon-btn" onclick="closeTrackOrder()">✕</button>
+    </div>
+    <div class="ot-search">
+      <input class="ot-input" id="ot-input" type="text" placeholder="Enter Order ID (e.g. RR3K9F2A)" autocomplete="off">
+      <button class="btn-gold" id="ot-search-btn" onclick="trackOrder()"><span>Track</span></button>
+    </div>
+    <div id="ot-result" style="display:none">
+      <div class="ot-order-meta">
+        <div class="ot-meta-row"><span>Order ID</span><strong id="ot-id">—</strong></div>
+        <div class="ot-meta-row"><span>Placed On</span><strong id="ot-date">—</strong></div>
+        <div class="ot-meta-row"><span>Total</span><strong id="ot-total">—</strong></div>
+        <div class="ot-meta-row"><span>Payment</span><strong id="ot-payment">—</strong></div>
+      </div>
+      <!-- Progress bar -->
+      <div class="ot-progress">
+        <div class="ot-steps" id="ot-steps"></div>
+      </div>
+      <!-- Items -->
+      <div class="ot-items" id="ot-items"></div>
+    </div>
+    <div id="ot-error" style="display:none" class="ot-error">
+      Order not found. Please check the Order ID and try again.
+    </div>
+    <div id="ot-loading" style="display:none" class="ot-loading">Looking up your order…</div>
+    <p class="ot-guest-note">You can track both guest and account orders using your Order ID.</p>
+  </div>
+</div>
+
+</body>
+</html>

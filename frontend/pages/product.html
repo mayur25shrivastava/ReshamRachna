@@ -217,12 +217,6 @@ button{font-family:var(--fb);cursor:pointer}
   transition:background .2s;
 }
 .btn-cart:hover{background:#9A6E1E;}
-.btn-buynow{
-  flex:1;padding:13px 10px;border-radius:8px;font-size:13px;font-weight:600;
-  letter-spacing:.04em;cursor:pointer;transition:background .2s,transform .1s;
-  background:transparent;border:1.5px solid var(--gold,#B8862A);color:var(--gold,#B8862A);
-}
-.btn-buynow:hover{background:rgba(184,134,42,.1);}
 .btn-wish{
   width:52px;height:52px;border:1px solid var(--border2);background:none;
   display:flex;align-items:center;justify-content:center;transition:border-color .2s;
@@ -386,7 +380,6 @@ button{font-family:var(--fb);cursor:pointer}
       </div>
       <div class="cta">
         <button class="btn-cart" id="btn-cart" onclick="doCart()">Add to Cart</button>
-        <button class="btn-buynow" id="btn-buynow" onclick="doBuyNow()">Buy Now</button>
         <button class="btn-wish" id="btn-wish" onclick="doWish()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
         </button>
@@ -635,18 +628,6 @@ function doCart(){
   f.textContent='✓  '+P.name+' added to cart';
   f.classList.add('on');
   setTimeout(()=>f.classList.remove('on'),2500);
-}
-
-/* ─── Buy Now (add to cart + go straight to checkout) ─── */
-function doBuyNow(){
-  if(!P)return;
-  if(P.sizes?.length&&!selSize){showToast('Please select a size');return;}
-  const ex=cart.find(i=>i.id===P._id&&i.size===selSize);
-  if(ex)ex.qty=(ex.qty||1)+qty;
-  else cart.push({id:P._id,qty,size:selSize});
-  localStorage.setItem('luxe_cart',JSON.stringify(cart));
-  sessionStorage.setItem('open_checkout','1');
-  window.location.href='/';
 }
 
 /* ─── Wishlist ─── */

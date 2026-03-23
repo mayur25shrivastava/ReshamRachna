@@ -49,7 +49,7 @@ router.post('/create-order', optionalAuth, async (req, res, next) => {
       if (!product || !product.isActive) {
         return res.status(400).json({
           success: false,
-          message: `"${item.productId}" is not available`,
+          message: `One or more items in your cart are no longer available. Please remove them and try again.`,
         });
       }
 
@@ -225,7 +225,7 @@ router.post('/cod', optionalAuth, async (req, res, next) => {
       if (!product || !product.isActive) {
         return res.status(400).json({
           success: false,
-          message: `"${item.productId}" is not available`,
+          message: `One or more items in your cart are no longer available. Please remove them and try again.`,
         });
       }
 

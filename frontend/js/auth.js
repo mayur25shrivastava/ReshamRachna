@@ -53,17 +53,9 @@ async function doLogin() {
   const data = await API.login({ email, password });
   if (data.success) {
     auth.set(data.user, data.token);
-    if (data.requiresVerification) {
-      showMessage('Sending verification code to your email…', 'success');
-      await fetch('/api/auth/resend-verification', {
-        method: 'POST', headers: { 'Authorization': `Bearer ${data.token}` },
-      }).catch(() => {});
-      setTimeout(showVerifyForm, 800);
-    } else {
-      showMessage(`Welcome back, ${data.user.name}!`, 'success');
-      updateAuthUI();
-      setTimeout(closeAuthModal, 900);
-    }
+    showMessage(`Welcome back, ${data.user.name}!`, 'success');
+    updateAuthUI();
+    setTimeout(closeAuthModal, 900);
   } else {
     showMessage(data.message, 'error');
   }
@@ -79,13 +71,9 @@ async function doRegister() {
   const data = await API.register({ name, email, password });
   if (data.success) {
     auth.set(data.user, data.token);
-    if (data.requiresVerification) {
-      showVerifyForm();
-    } else {
-      showMessage(`Account created! Welcome, ${data.user.name}`, 'success');
-      updateAuthUI();
-      setTimeout(closeAuthModal, 900);
-    }
+    showMessage(`Account created! Welcome, ${data.user.name}`, 'success');
+    updateAuthUI();
+    setTimeout(closeAuthModal, 900);
   } else {
     showMessage(data.message, 'error');
   }
@@ -144,47 +132,6 @@ async function viewMyOrders() {
 
 /* ── Update UI based on auth state ──────────────────────────────────── */
 
-/* ── Show verification form ── */
-function showVerifyForm() {
-  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
-  document.getElementById('form-verify')?.classList.add('active');
-  document.querySelectorAll('.auth-tabs').forEach(t => t.style.display = 'none');
-  setTimeout(() => document.getElementById('vc-code')?.focus(), 100);
-}
-
-/* ── Verify email ── */
-async function doVerifyEmail() {
-  const code = document.getElementById('vc-code')?.value.trim();
-  const btn  = document.getElementById('btn-verify');
-  if (!code || code.length !== 6) { showMessage('Enter the 6-digit code', 'error'); return; }
-  btn.disabled = true; btn.querySelector('span').textContent = 'Verifying…';
-  const res = await fetch('/api/auth/verify-email', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('luxe_token')}` },
-    body: JSON.stringify({ code }),
-  }).then(r => r.json()).catch(() => ({ success: false }));
-  btn.disabled = false; btn.querySelector('span').textContent = 'Verify Email →';
-  if (res.success) {
-    try { const u = JSON.parse(localStorage.getItem('luxe_user')||'{}'); u.isVerified=true; localStorage.setItem('luxe_user',JSON.stringify(u)); } catch(_){}
-    showMessage('Email verified! Welcome.', 'success');
-    updateAuthUI();
-    setTimeout(closeAuthModal, 1200);
-  } else {
-    showMessage(res.message || 'Invalid code', 'error');
-  }
-}
-
-/* ── Resend verification ── */
-async function doResendVerification() {
-  const btn = document.getElementById('btn-resend');
-  if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-  const res = await fetch('/api/auth/resend-verification', {
-    method: 'POST', headers: { 'Authorization': `Bearer ${localStorage.getItem('luxe_token')}` },
-  }).then(r => r.json()).catch(() => ({ success: false }));
-  if (btn) { btn.disabled = false; btn.textContent = "Didn't receive it? Resend code"; }
-  showMessage(res.success ? 'New code sent! Check your email.' : 'Could not send', res.success ? 'success' : 'error');
-}
-
 export function updateAuthUI() {
   const btn     = document.getElementById('account-btn');
   const nameEl  = document.getElementById('user-display-name');
@@ -241,8 +188,6 @@ export function initAuth() {
   document.getElementById('btn-login')?.addEventListener('click', doLogin);
   document.getElementById('btn-register')?.addEventListener('click', doRegister);
   document.getElementById('btn-logout')?.addEventListener('click', doLogout);
-  document.getElementById('btn-verify')?.addEventListener('click', doVerifyEmail);
-  document.getElementById('btn-resend')?.addEventListener('click', doResendVerification);
 
   // Enter key on inputs
   ['l-email', 'l-pass'].forEach((id) => {

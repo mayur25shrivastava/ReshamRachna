@@ -437,6 +437,14 @@ function toggleTheme(){
 
 /* ─── Nav actions ─── */
 function goCart(){
+  // Add current product to cart first, then go home with cart open
+  if(P){
+    if(P.sizes?.length&&!selSize){ showToast('Please select a size'); return; }
+    const existing=cart.find(i=>i.id===P._id&&i.size===selSize);
+    if(existing) existing.qty=(existing.qty||1)+qty;
+    else cart.push({id:P._id,qty,size:selSize});
+    localStorage.setItem('luxe_cart',JSON.stringify(cart));
+  }
   sessionStorage.setItem('open_cart','1');
   window.location.href='/';
 }
@@ -492,7 +500,16 @@ function renderProduct(){
   const p=P;
   document.title=p.name+' — ReshamRachna';
   const cat=p.category==='geet2'?'Geet 2.0':(p.category.charAt(0).toUpperCase()+p.category.slice(1));
-  const type=CAT_TYPES[p.category]||'';
+  // Get type from DB category or fallback to hardcoded
+  let type=CAT_TYPES[p.category]||'';
+  try{
+    const cRes=await fetch('/api/categories');
+    const cData=await cRes.json();
+    if(cData.success){
+      const dbCat=cData.categories.find(c=>c.id===p.category);
+      if(dbCat&&dbCat.type) type=dbCat.type;
+    }
+  }catch(e){}
   const disc=p.oldPrice?Math.round((1-p.price/p.oldPrice)*100):0;
   const free=p.freeShipping!==false;
 

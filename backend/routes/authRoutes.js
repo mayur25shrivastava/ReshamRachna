@@ -30,13 +30,10 @@ router.post('/register', async (req, res, next) => {
     if (exists) {
       return res.status(400).json({ success: false, message: 'Email already registered' });
     }
-    const verifyCode    = Math.floor(100000 + Math.random() * 900000).toString();
-    const verifyCodeExp = new Date(Date.now() + 24 * 60 * 60 * 1000);
-    const user  = await User.create({ name, email, password, verifyCode, verifyCodeExp, isVerified: false });
+    const user  = await User.create({ name, email, password, isVerified: true });
     const token = signToken(user._id);
     req.session.token = token;
-    await sendVerificationEmail(email, name, verifyCode);
-    res.status(201).json({ success: true, token, user: sanitizeUser(user), requiresVerification: true });
+    res.status(201).json({ success: true, token, user: sanitizeUser(user) });
   } catch (err) { next(err); }
 });
 
@@ -142,10 +139,6 @@ router.post('/login', async (req, res, next) => {
 
     const token = signToken(user._id);
     req.session.token = token;
-
-    if (user.role !== 'admin' && !user.isVerified) {
-      return res.json({ success: true, token, user: sanitizeUser(user), requiresVerification: true });
-    }
     res.json({ success: true, token, user: sanitizeUser(user) });
   } catch (err) {
     next(err);
